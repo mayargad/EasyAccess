@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyAccess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pr:#1a6fa8;--pr-l:#e6f1fb;--ac:#0f6e56;--ac-l:#e1f5ee;
+  --bg:#f7f9fc;--card:#fff;--txt:#1a1a2e;--mt:#5f7a8a;
+  --bd:rgba(0,0,0,.1);--sh:0 2px 10px rgba(0,0,0,.07);--r:0.75rem;
+}
+[data-dark="1"]{
+  --bg:#0f1923;--card:#1a2535;--txt:#e8edf5;--mt:#9aa5b4;
+  --bd:rgba(255,255,255,.1);--pr-l:#0c2e44;--ac-l:#0a2e25;
+}
+.app{font-family:'Cairo',sans-serif;font-size:16px;background:var(--bg);color:var(--txt);direction:rtl;min-height:600px;transition:background .3s,color .3s}
+html{font-size:100%}
+.app *{font-size:inherit !important}
+
+/* NAV */
+.nav{background:var(--card);border-bottom:1px solid var(--bd);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:50}
+.logo{font-size:18px;font-weight:700;color:var(--pr);display:flex;align-items:center;gap:6px}
+.logo-ic{width:32px;height:32px;background:var(--pr);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap}
+.nb{background:none;border:none;padding:5px 8px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:0.75rem;color:var(--mt);transition:all .2s}
+.nb:hover,.nb.on{background:var(--pr-l);color:var(--pr);font-weight:500}
+.nav-acts{display:flex;gap:6px;align-items:center}
+.ic-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--txt)}
+.ic-btn:hover{background:var(--pr-l)}
+
+/* FONT BAR */
+.fbar{background:var(--pr-l);padding:7px 1rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.fbar label{font-size:0.75rem;color:var(--pr);font-weight:500}
+.fbar input{flex:1;max-width:160px;accent-color:var(--pr)}
+.fval{font-size:0.75rem;font-weight:700;color:var(--pr);min-width:24px}
+
+/* BACK BTN */
+.back-btn{display:none;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 14px;margin:10px 1rem 0;cursor:pointer;font-family:inherit;font-size:13px;color:var(--pr);font-weight:500;width:fit-content}
+.back-btn:hover{background:var(--pr-l)}
+.back-btn.show{display:flex}
+
+/* PAGES */
+.page{display:none;padding:1rem}
+.page.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--pr),#0c447c);border-radius:16px;padding:2rem 1.5rem;color:#fff;text-align:center;margin-bottom:1.5rem}
+.hero h1{font-size:1.7rem;font-weight:700;margin-bottom:.5rem}
+.hero p{font-size:.9rem;opacity:.9;line-height:1.7;max-width:480px;margin:0 auto 1.2rem}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-w{background:#fff;color:var(--pr);border:none;border-radius:8px;padding:10px 22px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn-o{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:10px 22px;font-family:inherit;font-weight:500;cursor:pointer;font-size:.9rem}
+
+/* SECTION TITLE */
+.stitle{font-size:1.05rem;font-weight:700;margin-bottom:1rem;color:var(--txt);display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:1.5px;background:var(--bd)}
+
+/* QUICK GRID */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.qcard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1rem .75rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.qcard:hover{transform:translateY(-3px);border-color:var(--pr);box-shadow:0 6px 18px rgba(26,111,168,.15)}
+.qcard .qi{font-size:2rem;margin-bottom:6px;display:block}
+.qcard h3{font-size:.85rem;font-weight:700;margin-bottom:2px}
+.qcard p{font-size:.72rem;color:var(--mt)}
+.qcard .ql{display:inline-block;margin-top:6px;font-size:.65rem;color:var(--pr);font-weight:500;opacity:0;transition:opacity .2s}
+.qcard:hover .ql{opacity:1}
+
+/* SERVICES GRID */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem}
+.scard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem 1rem;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.scard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.scard.bills{border-top:3px solid #1a6fa8}
+.scard.doctor{border-top:3px solid #0f6e56}
+.scard.medicine{border-top:3px solid #993c1d}
+.scard.taxi{border-top:3px solid #ba7517}
+.scard.food{border-top:3px solid #7c3aed}
+.sicon{font-size:2.2rem;margin-bottom:8px;display:block}
+.scard h3{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.scard p{font-size:.78rem;color:var(--mt);line-height:1.5}
+.badge{display:inline-block;margin-top:8px;background:var(--pr-l);color:var(--pr);padding:3px 10px;border-radius:16px;font-size:.65rem;font-weight:500}
+
+/* FORM CARD */
+.fcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;margin-top:1.2rem;box-shadow:var(--sh);max-width:560px}
+.fcard h3{font-size:1rem;font-weight:700;margin-bottom:1rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:500;margin-bottom:4px;font-size:.85rem}
+.field input,.field select,.field textarea{width:100%;padding:10px 0.75rem;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;background:var(--bg);color:var(--txt);font-size:.875rem;transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pr)}
+
+/* PRICE BOX */
+.price-box{background:var(--pr-l);border:1px solid var(--pr);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.price-label{font-size:.8rem;color:var(--pr);font-weight:500}
+.price-val{font-size:1.1rem;font-weight:700;color:var(--pr)}
+
+/* PAYMENT METHOD */
+.pay-opts{display:flex;gap:8px;margin-bottom:1rem}
+.pay-opt{flex:1;border:1.5px solid var(--bd);border-radius:8px;padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--card);font-family:inherit;font-size:.8rem;color:var(--txt)}
+.pay-opt:hover{border-color:var(--pr);color:var(--pr)}
+.pay-opt.sel{border-color:var(--pr);background:var(--pr-l);color:var(--pr);font-weight:700}
+.pay-opt .pi{font-size:1.3rem;display:block;margin-bottom:4px}
+
+/* SUBMIT BTN */
+.sub-btn{background:var(--pr);color:#fff;border:none;border-radius:8px;padding:0.75rem;font-family:inherit;font-weight:700;cursor:pointer;width:100%;font-size:.9rem;transition:all .2s}
+.sub-btn:hover{background:#0c447c;transform:translateY(-1px)}
+
+/* SUCCESS */
+.succ{display:none;background:var(--ac-l);border:2px solid var(--ac);border-radius:var(--r);padding:1.2rem;text-align:center;margin-top:.8rem}
+.succ.show{display:block;animation:fi .3s}
+.succ-ic{font-size:2.2rem;margin-bottom:6px}
+.succ h4{color:var(--ac);font-weight:700}
+
+/* FOOD PAGE */
+.health-card{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.health-card h3{font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:var(--txt)}
+.checkbox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chk-item{display:flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer}
+.chk-item input{accent-color:var(--pr);width:15px;height:15px}
+.food-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:.8rem}
+.food-item{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:.85rem .75rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.food-item:hover{border-color:#7c3aed;transform:translateY(-2px)}
+.food-item.picked{border-color:#7c3aed;background:#f5f3ff}
+.food-emoji{font-size:2rem;display:block;margin-bottom:5px}
+.food-name{font-size:.8rem;font-weight:700;color:var(--txt);margin-bottom:2px}
+.food-price{font-size:.75rem;color:var(--pr);font-weight:500}
+.food-safe{font-size:.65rem;color:var(--ac);margin-top:2px}
+.empty-msg{text-align:center;padding:1.5rem;color:var(--mt);font-size:.85rem}
+
+/* ACCESSIBILITY PAGE */
+.access-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem}
+.acard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem;box-shadow:var(--sh)}
+.acard h3{font-size:.9rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:.82rem}
+.trow:last-child{border:none}
+.toggle{position:relative;width:44px;height:23px;display:inline-block;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.tknob{position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:23px;transition:.3s}
+.tknob::before{content:'';position:absolute;height:17px;width:17px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.toggle input:checked+.tknob{background:var(--pr)}
+.toggle input:checked+.tknob::before{transform:translateX(21px)}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cswatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .2s}
+.cswatch:hover{transform:scale(1.15)}
+.cswatch.sel{border-color:var(--txt)}
+
+/* VOICE PAGE */
+.vc{max-width:520px;margin:0 auto;text-align:center}
+.vcirc{width:140px;height:140px;border-radius:50%;background:var(--pr);margin:1.5rem auto;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:3rem}
+.vcirc.listen{animation:pulse 1.5s infinite;background:#e24b4a}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,75,74,.5)}70%{box-shadow:0 0 0 25px rgba(226,75,74,0)}100%{box-shadow:0 0 0 0 rgba(226,75,74,0)}}
+.vstatus{font-size:.95rem;color:var(--mt);margin-bottom:.75rem;min-height:24px}
+.vcmds{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem;text-align:right;margin-top:1.2rem}
+.cmd{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem}
+.cmd:last-child{border:none}
+.ckey{background:var(--pr-l);color:var(--pr);padding:2px 8px;border-radius:5px;font-weight:700;font-size:.72rem;white-space:nowrap}
+.vbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
+.vbtn{background:var(--pr-l);color:var(--pr);border:none;padding:8px 14px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:.78rem}
+
+/* HELP / FAQ */
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.faq-q{padding:.9rem 1rem;cursor:pointer;display:flex;justify-content:space-between;font-weight:500;font-size:.87rem;transition:background .2s}
+.faq-q:hover{background:var(--pr-l)}
+.faq-a{display:none;padding:0 1rem .9rem;color:var(--mt);line-height:1.7;font-size:.82rem}
+.faq-a.op{display:block;animation:fi .2s}
+.chev{transition:transform .2s}
+.faq.op .chev{transform:rotate(180deg)}
+
+/* NOTIFS */
+.notif-list{display:flex;flex-direction:column;gap:8px}
+.notif{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1rem;display:flex;gap:10px;box-shadow:var(--sh)}
+.notif.unread{border-right:3px solid var(--pr)}
+.ni{font-size:1.6rem;flex-shrink:0}
+.nb2 h4{font-weight:700;margin-bottom:3px;font-size:.9rem}
+.nb2 p{font-size:.78rem;color:var(--mt)}
+.nt{font-size:.68rem;color:var(--mt);margin-top:3px}
+
+/* PROFILE */
+.ph{display:flex;align-items:center;gap:1.2rem;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem;margin-bottom:1.2rem;box-shadow:var(--sh)}
+.av{width:68px;height:68px;border-radius:50%;background:var(--pr);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;font-weight:700;flex-shrink:0}
+
+/* SUPPORT */
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1.2rem}
+.supc{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.supc:hover{transform:translateY(-2px);border-color:var(--pr)}
+.supc .si{font-size:2rem;margin-bottom:8px}
+.supc h3{font-size:.88rem;font-weight:700;margin-bottom:3px}
+.supc p{font-size:.72rem;color:var(--mt)}
+
+/* TOAST */
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 20px;border-radius:24px;font-size:13px;display:none;z-index:999;white-space:nowrap}
+
+/* Online Payment */
+.pay-page-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.pay-page-overlay.open{display:flex;animation:fi .25s ease}
+.pay-page-box{background:var(--bg);border-radius:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.3)}
+.pay-top{background:linear-gradient(135deg,var(--pr),#0c447c);padding:1.1rem 1.3rem;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between}
+.pay-top h2{color:#fff;font-size:1rem;font-weight:700}
+.pay-top .close-pay{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.pay-body{padding:1.2rem}
+.order-summary-box{background:var(--pr-l);border:1px solid var(--pr);border-radius:10px;padding:.9rem 1rem;margin-bottom:1.1rem}
+.order-row{display:flex;justify-content:space-between;font-size:.82em;padding:4px 0}
+.order-row.total{border-top:1.5px solid var(--pr);margin-top:6px;padding-top:8px;font-weight:700;font-size:.92em;color:var(--pr)}
+.card-visual{background:linear-gradient(135deg,#1a3a5c,#0c447c);border-radius:12px;padding:1.1rem 1.2rem;color:#fff;margin-bottom:1rem;position:relative;overflow:hidden}
+.card-visual::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.07);border-radius:50%}
+.card-chip{width:32px;height:23px;background:linear-gradient(135deg,#f4c430,#d4a017);border-radius:4px;margin-bottom:.7rem}
+.card-num-display{font-size:1rem;letter-spacing:2px;margin-bottom:.7rem;font-family:monospace}
+.card-bottom-row{display:flex;justify-content:space-between;font-size:.73rem;opacity:.85}
+.card-bottom-row .lbl{font-size:.6rem;opacity:.7;margin-bottom:1px}
+.sec-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.sec-badge{display:flex;align-items:center;gap:4px;background:var(--pr-l);border-radius:20px;padding:4px 8px;font-size:.68em;color:var(--pr);font-weight:500}
+.pay-submit-btn{background:linear-gradient(135deg,var(--pr),#0c447c);color:#fff;border:none;border-radius:9px;padding:13px;font-family:inherit;font-weight:700;cursor:pointer;width:100%;font-size:.92em;transition:all .2s;margin-top:.3rem}
+.pay-submit-btn:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(26,111,168,.35)}
+.pay-submit-btn:disabled{background:#9ab5cc;cursor:not-allowed;transform:none}
+.pay-processing{display:none;text-align:center;padding:2rem 1rem}
+.pay-processing .spinner{width:48px;height:48px;border:5px solid var(--pr-l);border-top-color:var(--pr);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pay-success{display:none;text-align:center;padding:1.5rem 1rem}
+.success-circle{width:72px;height:72px;background:linear-gradient(135deg,var(--ac),#085041);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;animation:pop .4s ease;font-size:2rem}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.ref-box{background:var(--ac-l);border:1px solid var(--ac);border-radius:8px;padding:.6rem 1rem;font-size:.8em;color:var(--ac);font-weight:500;margin-bottom:1rem}
+.back-home-btn{background:var(--pr);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.88em}
+</style>
+</head>
+<body>
+
+<div class="app" id="app" data-dark="0">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo"><div class="logo-ic">♿</div> EasyAccess</div>
+  <div class="nav-links">
+    <button class="nb on" onclick="go('home',this)">🏠 الرئيسية</button>
+    <button class="nb" onclick="go('services',this)">🛎️ الخدمات</button>
+    <button class="nb" onclick="go('accessibility',this)">⚙️ الوصول</button>
+    <button class="nb" onclick="go('voice',this)">🎙️ الصوت</button>
+    <button class="nb" onclick="go('help',this)">❓ مساعدة</button>
+    <button class="nb" onclick="go('notifications',this)">🔔 إشعارات</button>
+    <button class="nb" onclick="go('profile',this)">👤 حسابي</button>
+    <button class="nb" onclick="go('support',this)">📞 الدعم</button>
+  </div>
+  <div class="nav-acts">
+    <button class="ic-btn" onclick="toggleDark()" id="dbtn">🌙</button>
+    <button class="ic-btn" onclick="toggleTTS()" id="tbtn">🔊</button>
+  </div>
+</nav>
+
+<!-- FONT BAR -->
+<div class="fbar">
+  <label>حجم الخط:</label>
+  <input type="range" min="14" max="26" value="16" oninput="setFont(this.value)" id="fslider">
+  <span class="fval" id="fval">16</span>
+  <span style="font-size:13px;color:var(--pr)">أ</span>
+  <span style="font-size:19px;color:var(--pr)">أ</span>
+  <span style="font-size:25px;color:var(--pr)">أ</span>
+</div>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" id="backBtn" onclick="goBack()">&#8592; رجوع للخلف</button>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page on" id="page-home">
+  <div class="hero">
+    <h1>♿ مرحباً بك في EasyAccess</h1>
+    <p>موقعنا مصمم خصيصاً لكبار السن وضعاف النظر وكل من يحتاج تجربة أسهل على الإنترنت</p>
+    <div class="hero-btns">
+      <button class="btn-w" onclick="go('services',document.querySelectorAll('.nb')[1])">ابدأ الآن</button>
+      <button class="btn-o" onclick="go('accessibility',document.querySelectorAll('.nb')[3])">ضبط الإعدادات</button>
+    </div>
+  </div>
+  <div class="stitle">🚀 الوصول السريع للخدمات</div>
+  <div class="qgrid">
+    <div class="qcard" onclick="openSvc('bills')"><span class="qi">💡</span><h3>دفع الفواتير</h3><p>كهرباء، مياه، غاز</p><span class="ql">اضغط للدفع ←</span></div>
+    <div class="qcard" onclick="openSvc('doctor')"><span class="qi">🏥</span><h3>حجز دكتور</h3><p>احجز موعدك بسهولة</p><span class="ql">احجز الآن ←</span></div>
+    <div class="qcard" onclick="openSvc('medicine')"><span class="qi">💊</span><h3>طلب أدوية</h3><p>توصيل للمنزل</p><span class="ql">اطلب الآن ←</span></div>
+    <div class="qcard" onclick="openSvc('taxi')"><span class="qi">🚗</span><h3>طلب تاكسي</h3><p>سيارة على الفور</p><span class="ql">احجز الآن ←</span></div>
+    <div class="qcard" onclick="go('food',document.querySelectorAll('.nb')[2])"><span class="qi">🍽️</span><h3>طلب أكل</h3><p>مناسب لصحتك</p><span class="ql">اطلب الآن ←</span></div>
+  </div>
+  <div class="stitle">✨ مميزات إمكانية الوصول</div>
+  <div class="qgrid">
+    <div class="qcard" onclick="go('accessibility',document.querySelectorAll('.nb')[3])"><span class="qi">👁️</span><h3>تكبير الخط</h3><p>اضبط حجم النص</p><span class="ql">اضبط الآن ←</span></div>
+    <div class="qcard" onclick="go('voice',document.querySelectorAll('.nb')[4])"><span class="qi">🎙️</span><h3>قراءة بالصوت</h3><p>استمع لأي نص</p><span class="ql">جرب الآن ←</span></div>
+    <div class="qcard" onclick="toggleDark()"><span class="qi">🌙</span><h3>الوضع الليلي</h3><p>راحة للعيون</p><span class="ql">فعّله ←</span></div>
+    <div class="qcard" onclick="go('accessibility',document.querySelectorAll('.nb')[3])"><span class="qi">🎨</span><h3>ألوان مريحة</h3><p>اختر ما يناسبك</p><span class="ql">غيّر اللون ←</span></div>
+  </div>
+</div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<div class="page" id="page-services">
+  <div class="stitle">🛎️ الخدمات المتاحة</div>
+  <div class="sgrid">
+    <div class="scard bills" onclick="openSvc('bills')"><span class="sicon">💡</span><h3>دفع الفواتير</h3><p>ادفع فواتير الكهرباء والمياه والغاز من مكانك</p><span class="badge">متاح الآن</span></div>
+    <div class="scard doctor" onclick="openSvc('doctor')"><span class="sicon">🏥</span><h3>حجز دكتور</h3><p>احجز موعدك في أقرب عيادة بخطوات بسيطة</p><span class="badge" style="background:var(--ac-l);color:var(--ac)">متاح الآن</span></div>
+    <div class="scard medicine" onclick="openSvc('medicine')"><span class="sicon">💊</span><h3>طلب أدوية</h3><p>اطلب أدويتك وتوصلك على باب المنزل</p><span class="badge" style="background:#faeeda;color:#ba7517">متاح الآن</span></div>
+    <div class="scard taxi" onclick="openSvc('taxi')"><span class="sicon">🚗</span><h3>طلب تاكسي</h3><p>احجز سيارة في أي وقت بأمان وراحة</p><span class="badge" style="background:#faeeda;color:#ba7517">متاح الآن</span></div>
+    <div class="scard food" onclick="go('food',document.querySelectorAll('.nb')[2])"><span class="sicon">🍽️</span><h3>طلب أكل صحي</h3><p>وجبات مناسبة لحالتك الصحية مع توصيل</p><span class="badge" style="background:#f5f3ff;color:#7c3aed">جديد!</span></div>
+  </div>
+
+  <!-- BILLS FORM -->
+  <div class="fcard" id="form-bills" style="display:none">
+    <h3>💡 دفع الفواتير</h3>
+    <div class="field"><label>نوع الفاتورة</label><select onchange="calcBill(this)"><option value="120">كهرباء</option><option value="85">مياه</option><option value="60">غاز</option><option value="150">تليفون</option></select></div>
+    <div class="field"><label>رقم العداد / الاشتراك</label><input type="text" placeholder="أدخل رقم العداد"></div>
+    <div class="field"><label>الكمية / عدد الوحدات</label><input type="number" value="1" min="1" oninput="updateBillPrice()" id="billQty"></div>
+    <div class="price-box"><span class="price-label">💰 المبلغ المطلوب</span><span class="price-val" id="bill-price">120 جنيه</span></div>
+    <div class="field"><label>طريقة الدفع</label></div>
+    <div class="pay-opts">
+      <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند التسليم</button>
+      <button class="pay-opt" onclick="selPayOnline(this,'bills')"><span class="pi">💳</span>أونلاين</button>
+      <button class="pay-opt" onclick="selPayWallet(this,'bills')"><span class="pi">📱</span>محفظة إلكترونية</button>    </div>
+    <button class="sub-btn" onclick="submit('bill-succ')">✅ ادفع الآن</button>
+    <div class="succ" id="bill-succ"><div class="succ-ic">✅</div><h4>تم الدفع بنجاح!</h4><p style="color:var(--ac);font-size:.8rem">سيصلك إيصال على هاتفك</p></div>
+  </div>
+
+  <!-- DOCTOR FORM -->
+  <div class="fcard" id="form-doctor" style="display:none">
+    <h3>🏥 حجز دكتور</h3>
+    <div class="field"><label>التخصص</label><select onchange="calcDoctor(this)"><option value="200">قلب وأوعية دموية</option><option value="180">عظام</option><option value="150">باطنة</option><option value="160">عيون</option><option value="140">أطفال</option></select></div>
+    <div class="field"><label>التاريخ المطلوب</label><input type="date"></div>
+    <div class="field"><label>الوقت المفضل</label><select><option>صباح (9-12)</option><option>ظهر (12-3)</option><option>عصر (3-6)</option><option>مساء (6-9)</option></select></div>
+    <div class="price-box"><span class="price-label">💰 سعر الكشف</span><span class="price-val" id="doc-price">200 جنيه</span></div>
+    <div class="field"><label>طريقة الدفع</label></div>
+    <div class="pay-opts">
+      <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الكشف</button>
+      <button class="pay-opt" onclick="selPayOnline(this,'doctor')"><span class="pi">💳</span>أونلاين</button>
+      <button class="pay-opt" onclick="selPayWallet(this,'doctor')"><span class="pi">📱</span>محفظة إلكترونية</button>
+    </div>
+    <button class="sub-btn" onclick="submit('doc-succ')">📅 احجز الموعد</button>
+    <div class="succ" id="doc-succ"><div class="succ-ic">🎉</div><h4>تم الحجز بنجاح!</h4><p style="color:var(--ac);font-size:.8rem">ستصلك تفاصيل الموعد على هاتفك</p></div>
+  </div>
+
+  <!-- MEDICINE FORM -->
+  <div class="fcard" id="form-medicine" style="display:none">
+    <h3>💊 طلب أدوية</h3>
+    <div class="field">
+      <label>اسم الدواء</label>
+      <select id="medSelect" onchange="handleMedChange(this.value)">
+        <option value="45|باراسيتامول 500mg">باراسيتامول 500mg (45 جنيه)</option>
+        <option value="120|أموكسيسيلين">أموكسيسيلين (120 جنيه)</option>
+        <option value="85|أسبرين 100mg">أسبرين 100mg (85 جنيه)</option>
+        <option value="200|ميتفورمين">ميتفورمين (200 جنيه)</option>
+        <option value="custom">🔍 أخرى - اكتب اسم الدواء</option>
+      </select>
+      <div id="customMedSection" style="display:none;margin-top:10px">
+        <input type="text" id="customMedName" placeholder="اكتب اسم الدواء (مثال: كونجستال)"
+               style="width:100%;padding:12px;border:2px solid var(--bd);border-radius:8px"
+               oninput="searchMedicineRealTime(this.value)">
+        <div id="searchResult" style="display:none;margin-top:12px;padding:12px;background:var(--pr-l);border-radius:8px;border:1px solid var(--pr)"></div>
+      </div>
+    </div>
+    <div class="field"><label>الكمية</label><input type="number" value="1" min="1" id="medQty" oninput="updateMedTotal()"></div>
+    <div class="field"><label>عنوان التوصيل</label><input type="text" placeholder="أدخل عنوانك بالتفصيل"></div>
+    <div class="price-box"><span class="price-label">💰 سعر الدواء + التوصيل (20 جنيه)</span><span class="price-val" id="med-price">65 جنيه</span></div>
+    <div class="field"><label>طريقة الدفع</label></div>
+    <div class="pay-opts">
+      <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الاستلام</button>
+      <button class="pay-opt" onclick="selPayOnline(this,'med')"><span class="pi">💳</span>أونلاين</button>
+      <button class="pay-opt" onclick="selPayWallet(this,'med')"><span class="pi">📱</span>محفظة إلكترونية</button>
+    </div>
+    <button class="sub-btn" onclick="submit('med-succ')">🛵 اطلب التوصيل</button>
+    <div class="succ" id="med-succ"><div class="succ-ic">🛵</div><h4>طلبك في الطريق!</h4><p style="color:var(--ac);font-size:.8rem">التوصيل خلال 45-60 دقيقة</p></div>
+  </div>
+
+  <!-- TAXI FORM -->
+  <div class="fcard" id="form-taxi" style="display:none">
+    <h3>🚗 طلب تاكسي</h3>
+    <div class="field"><label>موقعك الحالي</label><input type="text" placeholder="أدخل عنوانك"></div>
+    <div class="field"><label>الوجهة</label><input type="text" placeholder="إلى أين تريد الذهاب؟"></div>
+    <div class="field"><label>نوع السيارة</label><select onchange="calcTaxi(this)"><option value="25">عادي</option><option value="40">مكيف</option><option value="80">مرسيدس</option></select></div>
+    <div class="price-box"><span class="price-label">💰 سعر الرحلة (تقريبي)</span><span class="price-val" id="taxi-price">25 جنيه</span></div>
+    <div class="field"><label>طريقة الدفع</label></div>
+    <div class="pay-opts">
+      <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>كاش للسائق</button>
+      <button class="pay-opt" onclick="selPayOnline(this,'taxi')"><span class="pi">💳</span>أونلاين</button>
+<button class="pay-opt" onclick="selPayWallet(this,'taxi')"><span class="pi">📱</span>محفظة إلكترونية</button>    </div>
+    <button class="sub-btn" onclick="submit('taxi-succ')">🚗 احجز السيارة</button>
+    <div class="succ" id="taxi-succ"><div class="succ-ic">🚗</div><h4>السيارة في طريقها!</h4><p style="color:var(--ac);font-size:.8rem">وقت الوصول: 5 دقائق</p></div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOD PAGE ═══════════ -->
+<div class="page" id="page-food">
+  <div class="stitle">🍽️ طلب أكل صحي</div>
+  <div class="health-card">
+    <h3>🩺 أولاً: أخبرنا عن حالتك الصحية</h3>
+    <p style="font-size:.8rem;color:var(--mt);margin-bottom:.75rem">اختر كل ما ينطبق عليك حتى نرشح لك الأكل المناسب</p>
+    <div class="checkbox-grid">
+      <label class="chk-item"><input type="checkbox" value="diabetes" onchange="filterFood()"> 🩸 سكر (ديابتيز)</label>
+      <label class="chk-item"><input type="checkbox" value="pressure" onchange="filterFood()"> 💉 ضغط دم</label>
+      <label class="chk-item"><input type="checkbox" value="heart" onchange="filterFood()"> ❤️ مشاكل قلب</label>
+      <label class="chk-item"><input type="checkbox" value="kidney" onchange="filterFood()"> 🫘 كلى</label>
+      <label class="chk-item"><input type="checkbox" value="gluten" onchange="filterFood()"> 🌾 حساسية جلوتين</label>
+      <label class="chk-item"><input type="checkbox" value="lactose" onchange="filterFood()"> 🥛 حساسية لاكتوز</label>
+      <label class="chk-item"><input type="checkbox" value="nuts" onchange="filterFood()"> 🥜 حساسية مكسرات</label>
+      <label class="chk-item"><input type="checkbox" value="seafood" onchange="filterFood()"> 🦐 حساسية مأكولات بحر</label>
+    </div>
+  </div>
+  <div class="stitle" id="food-stitle">🥗 الأكلات المقترحة لك</div>
+  <div class="food-results" id="food-results"></div>
+  <div class="fcard" id="food-order-form" style="display:none;margin-top:1rem">
+    <h3>🍽️ تأكيد الطلب</h3>
+    <div id="selected-foods-summary" style="margin-bottom:1rem;font-size:.85rem;color:var(--txt);line-height:1.8"></div>
+    <div class="field"><label>عنوان التوصيل</label><input type="text" placeholder="أدخل عنوانك بالتفصيل"></div>
+    <div class="price-box"><span class="price-label">💰 إجمالي الطلب + توصيل (15 جنيه)</span><span class="price-val" id="food-total">15 جنيه</span></div>
+    <div class="field"><label>طريقة الدفع</label></div>
+    <div class="pay-opts">
+      <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الاستلام</button>
+      <button class="pay-opt" onclick="selPayOnline(this,'food')"><span class="pi">💳</span>أونلاين</button>
+      <button class="pay-opt" onclick="selPayWallet(this,'food')"><span class="pi">📱</span>محفظة إلكترونية</button>
+    </div>
+    <button class="sub-btn" onclick="submit('food-succ')">🛵 اطلب الآن</button>
+    <div class="succ" id="food-succ"><div class="succ-ic">🍽️</div><h4>طلبك على الطريق!</h4><p style="color:var(--ac);font-size:.8rem">التوصيل خلال 30-45 دقيقة. بالعافية! 🌿</p></div>
+  </div>
+</div>
+
+<!-- ═══════════ ACCESSIBILITY ═══════════ -->
+<div class="page" id="page-accessibility">
+  <div class="stitle">⚙️ إعدادات إمكانية الوصول</div>
+  <div class="access-grid">
+    <div class="acard">
+      <h3>👁️ إعدادات البصر</h3>
+      <div style="margin-bottom:.75rem"><label style="font-size:.82rem;font-weight:500">حجم الخط</label><input type="range" min="14" max="26" value="16" style="width:100%;margin-top:6px;accent-color:var(--pr)" oninput="setFont(this.value);document.getElementById('fslider').value=this.value;document.getElementById('fval').textContent=this.value"></div>
+      <div class="trow"><span>خط عريض</span><label class="toggle"><input type="checkbox" onchange="document.getElementById('app').style.fontWeight=this.checked?'700':'400'"><span class="tknob"></span></label></div>
+      <div class="trow"><span>تباين عالٍ</span><label class="toggle"><input type="checkbox" onchange="toggleContrast(this)"><span class="tknob"></span></label></div>
+    </div>
+    <div class="acard">
+      <h3>🌙 المظهر</h3>
+      <div class="trow"><span>الوضع الليلي</span><label class="toggle"><input type="checkbox" id="darkTgl" onchange="toggleDark()"><span class="tknob"></span></label></div>
+      <div style="margin-top:.75rem"><p style="font-size:.82rem;font-weight:500;margin-bottom:6px">لون التمييز</p>
+        <div class="color-row">
+          <div class="cswatch sel" style="background:#1a6fa8" onclick="setAccent('#1a6fa8','#e6f1fb',this)"></div>
+          <div class="cswatch" style="background:#0f6e56" onclick="setAccent('#0f6e56','#e1f5ee',this)"></div>
+          <div class="cswatch" style="background:#993556" onclick="setAccent('#993556','#fbeaf0',this)"></div>
+          <div class="cswatch" style="background:#7c3aed" onclick="setAccent('#7c3aed','#f5f3ff',this)"></div>
+          <div class="cswatch" style="background:#ba7517" onclick="setAccent('#ba7517','#faeeda',this)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="acard">
+      <h3>🔊 الصوت</h3>
+      <div class="trow"><span>قراءة تلقائية</span><label class="toggle"><input type="checkbox"><span class="tknob"></span></label></div>
+      <div class="trow"><span>صوت التأكيد</span><label class="toggle"><input type="checkbox" checked><span class="tknob"></span></label></div>
+      <div style="margin-top:.75rem"><label style="font-size:.82rem;font-weight:500">سرعة القراءة</label><input type="range" min="0.5" max="2" value="1" step="0.1" style="width:100%;margin-top:6px;accent-color:var(--pr)"></div>
+    </div>
+    <div class="acard">
+      <h3>🖱️ التنقل</h3>
+      <div class="trow"><span>تلميح للأزرار</span><label class="toggle"><input type="checkbox" checked><span class="tknob"></span></label></div>
+      <div class="trow"><span>تنقل بلوحة المفاتيح</span><label class="toggle"><input type="checkbox" checked><span class="tknob"></span></label></div>
+      <div class="trow"><span>زر الرجوع دائماً ظاهر</span><label class="toggle"><input type="checkbox" checked><span class="tknob"></span></label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ VOICE PAGE ═══════════ -->
+<div class="page" id="page-voice">
+  <div class="vc">
+    <div class="stitle" style="justify-content:center">🎙️ المساعد الصوتي</div>
+    <p style="text-align:center;color:var(--mt);margin-bottom:.75rem;font-size:.87em">اضغط على الزرار وتكلم</p>
+    <div class="vcirc" id="vcirc" onclick="toggleVoice()">🎙️</div>
+    <p class="vstatus" id="vstatus">اضغط للبدء في التحدث</p>
+    <div style="background:var(--pr-l);border:1.5px solid var(--pr);border-radius:12px;padding:1rem;margin-bottom:1rem">
+      <p style="text-align:center;font-size:.82rem;font-weight:700;color:var(--pr);margin-bottom:.75rem">أو اضغط على الخدمة مباشرة:</p>
+      <div class="vbtns">
+        <button class="vbtn" onclick="openSvc('doctor')">🏥 حجز دكتور</button>
+        <button class="vbtn" onclick="openSvc('bills')">💡 دفع فاتورة</button>
+        <button class="vbtn" onclick="openSvc('medicine')">💊 طلب أدوية</button>
+        <button class="vbtn" onclick="openSvc('taxi')">🚗 طلب تاكسي</button>
+        <button class="vbtn" onclick="go('food',document.querySelectorAll('.nb')[2])">🍽️ طلب أكل</button>
+      </div>
+    </div>
+    <div class="vcmds">
+      <p style="font-weight:700;margin-bottom:8px;font-size:.87em">الأوامر الصوتية:</p>
+      <div class="cmd"><span class="ckey">حجز دكتور</span><span style="color:var(--mt)">فتح صفحة الحجز</span></div>
+      <div class="cmd"><span class="ckey">دفع فاتورة</span><span style="color:var(--mt)">فتح صفحة الدفع</span></div>
+      <div class="cmd"><span class="ckey">طلب أدوية</span><span style="color:var(--mt)">فتح صفحة الأدوية</span></div>
+      <div class="cmd"><span class="ckey">طلب تاكسي</span><span style="color:var(--mt)">فتح صفحة التاكسي</span></div>
+      <div class="cmd"><span class="ckey">طلب أكل</span><span style="color:var(--mt)">فتح صفحة الأكل</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HELP ═══════════ -->
+<div class="page" id="page-help">
+  <div class="stitle">❓ مركز المساعدة</div>
+  <div class="faq-list">
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>🔊 كيف أستخدم القراءة الصوتية؟</span><em class="chev">▼</em></div><div class="faq-a">اضغط على زر "🔊" في أعلى يمين الصفحة. بعدها كل النصوص ستُقرأ تلقائياً عند فتح أي صفحة.</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>💡 كيف أكبّر الخط؟</span><em class="chev">▼</em></div><div class="faq-a">في الشريط الأزرق أعلى الصفحة، اسحب المؤشر يميناً لتكبير الخط ويساراً لتصغيره.</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>🌙 كيف أفعّل الوضع الليلي؟</span><em class="chev">▼</em></div><div class="faq-a">اضغط على زر "🌙" في أعلى الصفحة أو من صفحة "إمكانية الوصول".</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>🍽️ كيف أطلب أكل مناسب لحالتي الصحية؟</span><em class="chev">▼</em></div><div class="faq-a">اذهب لصفحة "طلب أكل"، اختر أمراضك أو حساسياتك، وسيعرض الموقع الأكلات المناسبة لك فقط. اختر ما تريد واضغط "اطلب الآن".</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>💰 إيه طرق الدفع المتاحة؟</span><em class="chev">▼</em></div><div class="faq-a">في كل خدمة، تقدر تختار: الدفع عند الاستلام (كاش)، الدفع أونلاين بكارت، أو المحفظة الإلكترونية.</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>↩️ إزاي أرجع للصفحة اللي قبلها؟</span><em class="chev">▼</em></div><div class="faq-a">في أي صفحة هتلاقي زرار "رجوع للخلف" أعلى الصفحة. اضغطه وهترجع للصفحة اللي كنت فيها.</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ NOTIFICATIONS ═══════════ -->
+<div class="page" id="page-notifications">
+  <div class="stitle">🔔 الإشعارات</div>
+  <div class="notif-list">
+    <div class="notif unread"><span class="ni">🏥</span><div class="nb2"><h4>تأكيد موعد الدكتور</h4><p>موعدك - الأحد 20 مارس الساعة 10 صباحاً</p><div class="nt">منذ ساعتين</div></div></div>
+    <div class="notif unread"><span class="ni">💊</span><div class="nb2"><h4>طلب الأدوية في الطريق</h4><p>طلبك رقم #4521 سيصلك خلال 30 دقيقة</p><div class="nt">منذ 3 ساعات</div></div></div>
+    <div class="notif"><span class="ni">🍽️</span><div class="nb2"><h4>وجبتك وصلت!</h4><p>تم توصيل طلب الأكل بنجاح</p><div class="nt">البارحة، 1:30 م</div></div></div>
+    <div class="notif"><span class="ni">💡</span><div class="nb2"><h4>تم الدفع بنجاح</h4><p>فاتورة الكهرباء 420 جنيه - أونلاين</p><div class="nt">البارحة، 4:30 م</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════ PROFILE ═══════════ -->
+<div class="page" id="page-profile">
+  <div class="stitle">👤 حسابي</div>
+  <div class="ph">
+    <div class="av">حم</div>
+    <div><h2 style="font-size:1.1rem;font-weight:700">حسن محمد علي</h2><p style="color:var(--mt);font-size:.82rem;margin-top:3px">📞 01012345678 &nbsp; 📧 hassan@email.com</p><span style="display:inline-block;margin-top:6px;background:var(--ac-l);color:var(--ac);padding:2px 10px;border-radius:14px;font-size:.65rem;font-weight:500">✅ حساب موثق</span></div>
+  </div>
+  <div class="access-grid">
+    <div class="acard">
+      <h3>📋 معلوماتي</h3>
+      <div class="field"><label>الاسم الأول</label><input type="text" value="حسن"></div>
+      <div class="field"><label>الاسم الأخير</label><input type="text" value="محمد"></div>
+      <div class="field"><label>رقم الهاتف</label><input type="tel" value="01012345678"></div>
+      <button class="sub-btn" onclick="toast('تم حفظ البيانات ✅')">حفظ التغييرات</button>
+    </div>
+    <div class="acard">
+      <h3>📊 سجل الخدمات</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>💡 فاتورة كهرباء - أونلاين</span><span style="color:var(--mt)">20/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>🏥 حجز دكتور قلب</span><span style="color:var(--mt)">15/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>🍽️ طلب أكل صحي</span><span style="color:var(--mt)">10/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.82rem"><span>🚗 تاكسي - كاش</span><span style="color:var(--mt)">5/3</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SUPPORT ═══════════ -->
+<div class="page" id="page-support">
+  <div class="stitle">📞 الدعم الفني</div>
+  <div class="sup-grid">
+    <div class="supc" onclick="toast('جاري الاتصال... 📞')"><div class="si">📞</div><h3>اتصل بنا</h3><p>16522 متاح 24 ساعة</p></div>
+    <div class="supc" onclick="toast('جاري فتح الدردشة... 💬')"><div class="si">💬</div><h3>دردشة مباشرة</h3><p>تحدث مع موظف الآن</p></div>
+    <div class="supc" onclick="toast('سيتم الرد خلال ساعتين 📧')"><div class="si">📧</div><h3>راسلنا</h3><p>support@easyaccess.eg</p></div>
+    <div class="supc" onclick="go('help',document.querySelectorAll('.nb')[5])"><div class="si">📖</div><h3>مركز المساعدة</h3><p>أسئلة وأجوبة</p></div>
+  </div>
+  <div class="fcard">
+    <h3>📝 أرسل رسالة</h3>
+    <div class="field"><label>الموضوع</label><select><option>مشكلة تقنية</option><option>استفسار</option><option>اقتراح</option><option>شكوى</option></select></div>
+    <div class="field"><label>رسالتك</label><textarea rows="4" placeholder="اكتب رسالتك هنا..."></textarea></div>
+    <button class="sub-btn" onclick="toast('تم الإرسال بنجاح ✅')">📤 أرسل</button>
+  </div>
+</div>
+
+<!-- ═══════════ ONLINE PAYMENT OVERLAY ═══════════ -->
+<div class="pay-page-overlay" id="payOverlay" onclick="closePayIfOutside(event)">
+  <div class="pay-page-box">
+    <div class="pay-top">
+      <h2>💳 الدفع الآمن أونلاين</h2>
+      <button class="close-pay" onclick="closePay()">✕</button>
+    </div>
+    <div class="pay-body">
+      <div id="payForm">
+        <div class="order-summary-box">
+          <div class="order-row"><span id="py-lbl">الخدمة</span><span id="py-name">—</span></div>
+          <div class="order-row"><span>سعر الخدمة</span><span id="py-price">—</span></div>
+          <div class="order-row"><span>رسوم المعالجة</span><span>5 جنيه</span></div>
+          <div class="order-row total"><span>الإجمالي</span><span id="py-total">—</span></div>
+        </div>
+        <div class="card-visual">
+          <div class="card-chip"></div>
+          <div class="card-num-display" id="py-card-num">•••• •••• •••• ••••</div>
+          <div class="card-bottom-row">
+            <div><div class="lbl">CARDHOLDER</div><div id="py-card-name">اسمك هنا</div></div>
+            <div><div class="lbl">EXPIRES</div><div id="py-card-exp">MM/YY</div></div>
+          </div>
+        </div>
+        <div class="field"><label>اسم صاحب البطاقة</label><input type="text" id="py-name-inp" placeholder="الاسم كما هو على البطاقة" oninput="document.getElementById('py-card-name').textContent=this.value.toUpperCase().substring(0,20)||'اسمك هنا'"></div>
+        <div class="field"><label>رقم البطاقة</label><input type="text" id="py-num-inp" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCardNum(this)"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>تاريخ الانتهاء</label><input type="text" id="py-exp-inp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"></div>
+          <div class="field"><label>CVV</label><input type="password" id="py-cvv-inp" placeholder="•••" maxlength="3"></div>
+        </div>
+        <div class="sec-badges">
+          <span class="sec-badge">🔒 SSL مشفر</span>
+          <span class="sec-badge">✅ PCI DSS</span>
+          <span class="sec-badge">🛡️ 3D Secure</span>
+        </div>
+        <button class="pay-submit-btn" id="paySubmitBtn" onclick="doPayment()">🔒 ادفع الآن</button>
+        <div style="text-align:center;margin-top:.6rem">
+          <button onclick="closePay()" style="background:none;border:none;color:var(--mt);font-family:inherit;font-size:.8em;cursor:pointer;text-decoration:underline">↩️ رجوع وتغيير طريقة الدفع</button>
+        </div>
+      </div>
+      <div class="pay-processing" id="payProcessing">
+        <div class="spinner"></div>
+        <h3 style="font-size:.95em;font-weight:700;margin-bottom:.4rem">جاري معالجة الدفع...</h3>
+        <p style="font-size:.82em;color:var(--mt)">من فضلك لا تغلق الصفحة</p>
+      </div>
+      <div class="pay-success" id="paySuccess">
+        <div class="success-circle">✓</div>
+        <h3 style="font-size:1.05em;font-weight:700;color:var(--ac);margin-bottom:.5rem">تم الدفع بنجاح! 🎉</h3>
+        <p id="py-success-msg" style="font-size:.85em;color:var(--mt);line-height:1.6;margin-bottom:.75rem"></p>
+        <div class="ref-box">رقم المرجع: #EA-<span id="py-ref"></span></div>
+        <button class="back-home-btn" onclick="afterPaySuccess()">🏠 العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WALLET OVERLAY -->
+<div class="pay-page-overlay" id="walletOverlay" onclick="closeWalletIfOutside(event)">
+  <div class="pay-page-box">
+    <div class="pay-top" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">
+      <h2>📱 الدفع بالمحفظة الإلكترونية</h2>
+      <button class="close-pay" onclick="closeWallet()">✕</button>
+    </div>
+    <div class="pay-body">
+      <div id="walletForm">
+        <div class="order-summary-box">
+          <div class="order-row"><span id="wl-lbl">الخدمة</span><span id="wl-name">—</span></div>
+          <div class="order-row"><span>سعر الخدمة</span><span id="wl-price">—</span></div>
+          <div class="order-row total" style="color:#7c3aed;border-color:#7c3aed"><span>الإجمالي</span><span id="wl-total">—</span></div>
+        </div>
+
+        <!-- اختيار نوع المحفظة -->
+        <div class="field">
+          <label>اختر المحفظة</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px">
+            <button class="pay-opt sel" onclick="selWalletType(this,'فودافون كاش')"><span class="pi">🔴</span>فودافون كاش</button>
+            <button class="pay-opt" onclick="selWalletType(this,'اورنج كاش')"><span class="pi">🟠</span>اورنج كاش</button>
+            <button class="pay-opt" onclick="selWalletType(this,'اتصالات كاش')"><span class="pi">🟢</span>اتصالات كاش</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>رقم المحفظة (رقم هاتفك)</label>
+          <input type="tel" id="wl-phone" placeholder="01XXXXXXXXX" maxlength="11"
+                 oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+        <div class="field">
+          <label>رقم التأكيد (PIN)</label>
+          <input type="password" id="wl-pin" placeholder="••••" maxlength="6"
+                 oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+
+        <div class="sec-badges">
+          <span class="sec-badge">🔒 مشفر</span>
+          <span class="sec-badge">✅ آمن 100%</span>
+          <span class="sec-badge">⚡ فوري</span>
+        </div>
+
+        <button class="pay-submit-btn" id="walletSubmitBtn"
+                style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"
+                onclick="doWalletPayment()">
+          📱 ادفع الآن
+        </button>
+        <div style="text-align:center;margin-top:.6rem">
+          <button onclick="closeWallet()" style="background:none;border:none;color:var(--mt);font-family:inherit;font-size:.8em;cursor:pointer;text-decoration:underline">↩️ رجوع وتغيير طريقة الدفع</button>
+        </div>
+      </div>
+
+      <div class="pay-processing" id="walletProcessing">
+        <div class="spinner" style="border-top-color:#7c3aed;border-color:#ede9fe"></div>
+        <h3 style="font-size:.95em;font-weight:700;margin-bottom:.4rem">جاري إرسال طلب الدفع...</h3>
+        <p style="font-size:.82em;color:var(--mt)">هيوصلك كود تأكيد على هاتفك</p>
+      </div>
+
+      <div class="pay-success" id="walletSuccess">
+        <div class="success-circle" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">✓</div>
+        <h3 style="font-size:1.05em;font-weight:700;color:#7c3aed;margin-bottom:.5rem">تم الدفع بنجاح! 🎉</h3>
+        <p id="wl-success-msg" style="font-size:.85em;color:var(--mt);line-height:1.6;margin-bottom:.75rem"></p>
+        <div class="ref-box" style="background:#f5f3ff;border-color:#7c3aed;color:#7c3aed">
+          رقم العملية: #WL-<span id="wl-ref"></span>
+        </div>
+        <button class="back-home-btn" style="margin-top:1rem" onclick="afterWalletSuccess()">🏠 العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────
+let navHistory  = [];
+let ttsOn       = false;
+let selectedFoods = {};
+let billBase    = 120;
+let medBasePrice = 45;
+let currentMedName = 'باراسيتامول 500mg';
+let currentPayService = {};
+let paySuccessId = '';
+let recognition  = null;
+let isListening  = false;
+let retryCount   = 0;
+let tT;
+
+// ─── DATA ────────────────────────────────────────
+const FOODS = [
+  {name:"شوربة عدس",emoji:"🍲",price:35},
+  {name:"صدر فراخ مشوي",emoji:"🍗",price:65},
+  {name:"سلطة خضراء",emoji:"🥗",price:30},
+  {name:"أرز بالخضار",emoji:"🍚",price:40},
+  {name:"سمك مشوي",emoji:"🐟",price:80},
+  {name:"بيض مسلوق",emoji:"🥚",price:20},
+  {name:"خضار مطبوخة",emoji:"🥦",price:35},
+  {name:"شوربة فراخ",emoji:"🍜",price:45},
+  {name:"جبنة قريش بالعسل",emoji:"🧀",price:25},
+  {name:"سلطة فواكه",emoji:"🍓",price:30},
+  {name:"كبدة بالطماطم",emoji:"🥩",price:55},
+  {name:"بطاطس مسلوقة",emoji:"🥔",price:25},
+];
+
+const FOOD_RULES = {
+  diabetes: ["سلطة فواكه"],
+  pressure: [],
+  heart:    [],
+  kidney:   ["كبدة بالطماطم"],
+  gluten:   ["أرز بالخضار"],
+  lactose:  ["بيض مسلوق","جبنة قريش بالعسل"],
+  nuts:     [],
+  seafood:  ["سمك مشوي","سلطة خضراء"],
+};
+
+const EGYPTIAN_MEDICINES = {
+  'كونجستال':65,'زيتون':45,'بانادول':35,'بانادول اكسترا':48,
+  'كلاريتين':75,'فلوكسيل':120,'نوفاموكس':95,'سلفاميد':55,
+  'دوسيلينا':110,'لوراتادين':40,'سيبراكس':85,'أوموكلار':130,
+  'كافيتين':28,'سبراموكس':105,'دالاسين':160,'تريمن':70,
+  'فينتولين':90,'بيبرون':52,'أنفليكس':68,'كلوسيل':78,
+  'زيادون':42,'سيتالجين':38,'أوكسي':125,'كلافاموكس':145,
+  'أزيثروماكس':175,'سيبرو':98,'ليكوفلوكس':115,'أوروفلوكس':82,
+  'نيوفلور':67,'سلفاكسين':59,'تريموكس':88,'سينجستال':72,
+  'كلارو':58,'أوغمنتين':135,'زيثروماكس':155
+};
+
+// ─── NAVIGATION ──────────────────────────────────
+function go(id, btn) {
+  const cur = document.querySelector('.page.on');
+  if (cur) navHistory.push(cur.id.replace('page-',''));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('page-' + id).classList.add('on');
+  if (btn) btn.classList.add('on');
+  document.getElementById('backBtn').classList.toggle('show', id !== 'home');
+  hideAllForms();
+  if (ttsOn) speakPage(id);
+}
+
+function goBack() {
+  if (navHistory.length === 0) { go('home', document.querySelector('.nb')); return; }
+  const prev = navHistory.pop();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('page-' + prev).classList.add('on');
+  const btn = document.querySelector(`.nb[onclick*="'${prev}'"]`);
+  if (btn) btn.classList.add('on');
+  document.getElementById('backBtn').classList.toggle('show', prev !== 'home');
+}
+
+function hideAllForms() {
+  ['bills','doctor','medicine','taxi'].forEach(t => {
+    const f = document.getElementById('form-' + t);
+    if (f) f.style.display = 'none';
+  });
+}
+
+const SVC_NAMES = {
+  bills:    'دفع الفواتير — يمكنك الآن اختيار نوع الفاتورة وإدخال رقم العداد والضغط على ادفع الآن',
+  doctor:   'حجز دكتور — اختر التخصص والتاريخ والوقت المناسب ثم اضغط احجز الموعد',
+  medicine: 'طلب أدوية — اختر الدواء والكمية وأدخل عنوانك ثم اضغط اطلب التوصيل',
+  taxi:     'طلب تاكسي — أدخل موقعك والوجهة واختر نوع السيارة ثم اضغط احجز السيارة',
+};
+
+function openSvc(type) {
+  go('services', document.querySelectorAll('.nb')[1]);
+  setTimeout(() => {
+    hideAllForms();
+    const f = document.getElementById('form-' + type);
+    if (f) { f.style.display = 'block'; f.scrollIntoView({behavior:'smooth',block:'start'}); }
+    ['bill-succ','doc-succ','med-succ','taxi-succ'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.remove('show');
+    });
+    if (ttsOn) speak(SVC_NAMES[type] || '');
+  }, 150);
+}
+
+// ─── PAYMENT ─────────────────────────────────────
+function selPay(btn) {
+  btn.closest('.pay-opts').querySelectorAll('.pay-opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function selPayOnline(btn, svcType) {
+  selPay(btn);
+  const prices = {
+    bills:  () => billBase * (parseInt(document.getElementById('billQty').value) || 1),
+    doctor: () => parseInt(document.getElementById('doc-price').textContent) || 200,
+    med:    () => parseInt(document.getElementById('med-price').textContent) || 65,
+    taxi:   () => parseInt(document.getElementById('taxi-price').textContent) || 25,
+    food:   () => parseInt(document.getElementById('food-total').textContent) || 15,
+  };
+  const labels = {bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
+  const successIds = {bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
+  const price = prices[svcType] ? prices[svcType]() : 0;
+  setTimeout(() => openPay({name:labels[svcType]||'الخدمة', label:labels[svcType]||'الخدمة', price}, successIds[svcType]), 150);
+}
+
+function openPay(serviceObj, successElId) {
+  currentPayService = serviceObj;
+  paySuccessId = successElId;
+  document.getElementById('py-lbl').textContent   = serviceObj.label || 'الخدمة';
+  document.getElementById('py-name').textContent  = serviceObj.name;
+  document.getElementById('py-price').textContent = serviceObj.price + ' جنيه';
+  document.getElementById('py-total').textContent = (serviceObj.price + 5) + ' جنيه';
+  document.getElementById('paySubmitBtn').textContent = '🔒 ادفع ' + (serviceObj.price + 5) + ' جنيه الآن';
+  ['py-name-inp','py-num-inp','py-exp-inp','py-cvv-inp'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('py-card-num').textContent  = '•••• •••• •••• ••••';
+  document.getElementById('py-card-name').textContent = 'اسمك هنا';
+  document.getElementById('py-card-exp').textContent  = 'MM/YY';
+  document.getElementById('payForm').style.display       = 'block';
+  document.getElementById('payProcessing').style.display = 'none';
+  document.getElementById('paySuccess').style.display    = 'none';
+  document.getElementById('paySubmitBtn').disabled = false;
+  document.getElementById('payOverlay').classList.add('open');
+}
+
+function closePay() { document.getElementById('payOverlay').classList.remove('open'); }
+function closePayIfOutside(e) { if (e.target === document.getElementById('payOverlay')) closePay(); }
+
+function fmtCardNum(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,16);
+  inp.value = v.match(/.{1,4}/g)?.join(' ') || v;
+  document.getElementById('py-card-num').textContent = inp.value || '•••• •••• •••• ••••';
+}
+
+function fmtExp(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+  inp.value = v;
+  document.getElementById('py-card-exp').textContent = v || 'MM/YY';
+}
+
+function doPayment() {
+  const name = document.getElementById('py-name-inp').value.trim();
+  const num  = document.getElementById('py-num-inp').value.replace(/\s/g,'').replace(/\D/g,'');
+  const exp  = document.getElementById('py-exp-inp').value.trim();
+  const cvv  = document.getElementById('py-cvv-inp').value.trim();
+  if (!name) { toast('⚠️ من فضلك أدخل اسم صاحب البطاقة'); return; }
+  if (num.length < 16) { toast('⚠️ رقم البطاقة يجب أن يكون 16 رقم'); return; }
+  if (exp.length < 5) { toast('⚠️ أدخل تاريخ الانتهاء (MM/YY)'); return; }
+  if (cvv.length < 3) { toast('⚠️ أدخل الـ CVV (3 أرقام)'); return; }
+  document.getElementById('paySubmitBtn').disabled = true;
+  document.getElementById('payForm').style.display       = 'none';
+  document.getElementById('payProcessing').style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('payProcessing').style.display = 'none';
+    document.getElementById('paySuccess').style.display    = 'block';
+    document.getElementById('py-ref').textContent = Math.floor(Math.random()*900000+100000);
+    document.getElementById('py-success-msg').textContent = 'تم تأكيد ' + currentPayService.name + ' ودفع ' + (currentPayService.price+5) + ' جنيه بنجاح!';
+  }, 2500);
+}
+
+function afterPaySuccess() {
+  closePay();
+  if (paySuccessId) {
+    const el = document.getElementById(paySuccessId);
+    if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
+}
+
+// ─── PRICE CALCULATIONS ──────────────────────────
+function calcBill(sel) { billBase = parseInt(sel.value); updateBillPrice(); }
+function updateBillPrice() {
+  const qty = parseInt(document.getElementById('billQty').value) || 1;
+  document.getElementById('bill-price').textContent = (billBase * qty) + ' جنيه';
+}
+function calcDoctor(sel) { document.getElementById('doc-price').textContent = sel.value + ' جنيه'; }
+function calcTaxi(sel) { document.getElementById('taxi-price').textContent = sel.value + ' جنيه'; }
+
+function handleMedChange(value) {
+  if (value === 'custom') {
+    document.getElementById('customMedSection').style.display = 'block';
+    document.getElementById('customMedName').focus();
+    return;
+  }
+  const [price, name] = value.split('|');
+  medBasePrice = parseInt(price);
+  currentMedName = name;
+  document.getElementById('customMedSection').style.display = 'none';
+  document.getElementById('searchResult').style.display = 'none';
+  updateMedTotal();
+}
+
+function searchMedicineRealTime(query) {
+  const resultDiv = document.getElementById('searchResult');
+  if (query.length < 2) { resultDiv.style.display = 'none'; return; }
+  const cleanQuery = query.toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه').replace(/[يى]/g,'ي');
+  let found = null;
+  for (const [name, price] of Object.entries(EGYPTIAN_MEDICINES)) {
+    if (name.toLowerCase().includes(cleanQuery) || cleanQuery.includes(name.toLowerCase().slice(0,4))) {
+      found = {name, price}; break;
+    }
+  }
+  if (found) {
+    resultDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="color:var(--pr)">${found.name}</strong><br><span style="color:var(--pr);font-size:14px">💰 ${found.price} جنيه</span></div><button onclick="selectFoundMedicine('${found.name}',${found.price})" style="background:var(--pr);color:white;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer">✅ اختر</button></div>`;
+  } else {
+    const suggestions = Object.entries(EGYPTIAN_MEDICINES).filter(([n])=>n.toLowerCase().startsWith(cleanQuery.charAt(0))).slice(0,3);
+    let html = `<div style="text-align:center;padding:10px;color:var(--mt)"><strong>⚠️ لم نجد "${query}"</strong><br><br><div style="display:flex;flex-direction:column;gap:6px">`;
+    suggestions.forEach(([name,price])=>{html+=`<button onclick="selectFoundMedicine('${name}',${price})" style="background:var(--pr-l);color:var(--pr);border:1px solid var(--pr);border-radius:6px;padding:8px;text-align:right;cursor:pointer">${name} - ${price} جنيه</button>`;});
+    html += '</div></div>';
+    resultDiv.innerHTML = html;
+  }
+  resultDiv.style.display = 'block';
+}
+
+function selectFoundMedicine(name, price) {
+  medBasePrice = price;
+  currentMedName = name;
+  document.getElementById('customMedName').value = name;
+  document.getElementById('searchResult').style.display = 'none';
+  updateMedTotal();
+  toast('✅ تم اختيار ' + name + ' بسعر ' + price + ' جنيه');
+}
+
+function updateMedTotal() {
+  const qty = parseInt(document.getElementById('medQty').value) || 1;
+  document.getElementById('med-price').textContent = (medBasePrice * qty + 20) + ' جنيه';
+}
+
+// ─── SUBMIT ──────────────────────────────────────
+function submit(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  if (ttsOn) speak('تم تنفيذ طلبك بنجاح');
+}
+
+// ─── WALLET PAYMENT ──────────────────────────────
+let walletSuccessId = '';
+let currentWalletService = {};
+let selectedWalletType = 'فودافون كاش';
+
+function selWalletType(btn, type) {
+  selectedWalletType = type;
+  btn.closest('div').querySelectorAll('.pay-opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function selPayWallet(btn, svcType) {
+  selPay(btn);
+  const prices = {
+    bills:  () => billBase * (parseInt(document.getElementById('billQty').value) || 1),
+    doctor: () => parseInt(document.getElementById('doc-price').textContent) || 200,
+    med:    () => parseInt(document.getElementById('med-price').textContent) || 65,
+    taxi:   () => parseInt(document.getElementById('taxi-price').textContent) || 25,
+    food:   () => parseInt(document.getElementById('food-total').textContent) || 15,
+  };
+  const labels = {bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
+  const successIds = {bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
+  const price = prices[svcType] ? prices[svcType]() : 0;
+  currentWalletService = {name: labels[svcType]||'الخدمة', price};
+  walletSuccessId = successIds[svcType];
+
+  document.getElementById('wl-lbl').textContent   = labels[svcType] || 'الخدمة';
+  document.getElementById('wl-name').textContent  = labels[svcType] || '—';
+  document.getElementById('wl-price').textContent = price + ' جنيه';
+  document.getElementById('wl-total').textContent = price + ' جنيه';
+  document.getElementById('walletSubmitBtn').textContent = '📱 ادفع ' + price + ' جنيه الآن';
+  document.getElementById('wl-phone').value = '';
+  document.getElementById('wl-pin').value   = '';
+  document.getElementById('walletForm').style.display       = 'block';
+  document.getElementById('walletProcessing').style.display = 'none';
+  document.getElementById('walletSuccess').style.display    = 'none';
+  document.getElementById('walletSubmitBtn').disabled = false;
+  selectedWalletType = 'فودافون كاش';
+  document.querySelectorAll('#walletOverlay .pay-opt').forEach((b,i) => b.classList.toggle('sel', i===0));
+  setTimeout(() => document.getElementById('walletOverlay').classList.add('open'), 150);
+}
+
+function closeWallet() { document.getElementById('walletOverlay').classList.remove('open'); }
+function closeWalletIfOutside(e) { if (e.target === document.getElementById('walletOverlay')) closeWallet(); }
+
+function doWalletPayment() {
+  const phone = document.getElementById('wl-phone').value.trim();
+  const pin   = document.getElementById('wl-pin').value.trim();
+  if (phone.length < 11) { toast('⚠️ أدخل رقم هاتف صحيح (11 رقم)'); return; }
+  if (!phone.startsWith('01')) { toast('⚠️ الرقم لازم يبدأ بـ 01'); return; }
+  if (pin.length < 4) { toast('⚠️ أدخل رقم PIN (4 أرقام على الأقل)'); return; }
+
+  document.getElementById('walletSubmitBtn').disabled = true;
+  document.getElementById('walletForm').style.display       = 'none';
+  document.getElementById('walletProcessing').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('walletProcessing').style.display = 'none';
+    document.getElementById('walletSuccess').style.display    = 'block';
+    document.getElementById('wl-ref').textContent = Math.floor(Math.random()*900000+100000);
+    document.getElementById('wl-success-msg').textContent =
+      'تم خصم ' + currentWalletService.price + ' جنيه من ' + selectedWalletType + ' بنجاح!';
+  }, 2500);
+}
+
+function afterWalletSuccess() {
+  closeWallet();
+  if (walletSuccessId) {
+    const el = document.getElementById(walletSuccessId);
+    if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
+}
+
+// ─── FOOD ────────────────────────────────────────
+function filterFood() {
+  const checked = [...document.querySelectorAll('.checkbox-grid input:checked')].map(c => c.value);
+  const container = document.getElementById('food-results');
+  container.innerHTML = '';
+  selectedFoods = {};
+  document.getElementById('food-order-form').style.display = 'none';
+
+  const allowed = FOODS.filter(f => {
+    for (const cond of checked) {
+      if ((FOOD_RULES[cond] || []).includes(f.name)) return false;
+    }
+    return true;
+  });
+
+  if (allowed.length === 0) {
+    container.innerHTML = '<div class="empty-msg">⚠️ لم نجد وجبات مناسبة. جرّب تقليل الاختيارات.</div>';
+    return;
+  }
+
+  document.getElementById('food-stitle').textContent = checked.length > 0
+    ? `🥗 ${allowed.length} وجبة مناسبة لحالتك الصحية`
+    : '🥗 جميع الوجبات المتاحة';
+
+  allowed.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'food-item';
+    d.innerHTML = `<span class="food-emoji">${f.emoji}</span><div class="food-name">${f.name}</div><div class="food-price">${f.price} جنيه</div>${checked.length>0?'<div class="food-safe">✅ مناسب لك</div>':''}`;
+    d.onclick = () => toggleFood(d, f);
+    container.appendChild(d);
+  });
+}
+
+function toggleFood(el, food) {
+  if (selectedFoods[food.name]) { delete selectedFoods[food.name]; el.classList.remove('picked'); }
+  else { selectedFoods[food.name] = food; el.classList.add('picked'); }
+  updateFoodOrder();
+}
+
+function updateFoodOrder() {
+  const form = document.getElementById('food-order-form');
+  const keys = Object.keys(selectedFoods);
+  if (keys.length === 0) { form.style.display = 'none'; return; }
+  form.style.display = 'block';
+  form.scrollIntoView({behavior:'smooth',block:'nearest'});
+  let total = 15, summary = '<strong>الأكلات المختارة:</strong><br>';
+  keys.forEach(k => { const f=selectedFoods[k]; summary+=`${f.emoji} ${f.name} — ${f.price} جنيه<br>`; total+=f.price; });
+  document.getElementById('selected-foods-summary').innerHTML = summary;
+  document.getElementById('food-total').textContent = total + ' جنيه';
+  const succ = document.getElementById('food-succ');
+  if (succ) succ.classList.remove('show');
+}
+
+// ─── DARK / FONT / THEME ─────────────────────────
+function toggleDark() {
+  const app = document.getElementById('app');
+  const isDark = app.getAttribute('data-dark') === '1';
+  app.setAttribute('data-dark', isDark ? '0' : '1');
+  document.getElementById('dbtn').textContent = isDark ? '🌙' : '☀️';
+  const t = document.getElementById('darkTgl'); if (t) t.checked = !isDark;
+}
+
+function setFont(v) {
+  document.getElementById('app').style.fontSize = v + 'px';
+  document.getElementById('fval').textContent = v;
+}
+
+function toggleContrast(cb) {
+  const app = document.getElementById('app');
+  if (cb.checked) { app.style.setProperty('--txt','#000'); app.style.setProperty('--bg','#fff'); }
+  else { app.style.removeProperty('--txt'); app.style.removeProperty('--bg'); }
+}
+
+function setAccent(c, l, el) {
+  const app = document.getElementById('app');
+  app.style.setProperty('--pr', c); app.style.setProperty('--pr-l', l);
+  document.querySelectorAll('.cswatch').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ─── TTS ─────────────────────────────────────────
+function toggleTTS() {
+  ttsOn = !ttsOn;
+  document.getElementById('tbtn').textContent = ttsOn ? '🔇' : '🔊';
+  if (ttsOn) { toast('تم تفعيل القراءة الصوتية 🔊'); speak('تم تفعيل القراءة الصوتية'); }
+  else if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function speak(t) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-EG'; u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+function speakPage(id) {
+  const m = {
+    home:          'الرئيسية — يمكنك الوصول السريع لكل الخدمات من هنا',
+    services:      'صفحة الخدمات — اختر الخدمة التي تريدها',
+    food:          'طلب أكل صحي — اختر حالتك الصحية ثم اختر الوجبات المناسبة لك',
+    accessibility: 'إعدادات إمكانية الوصول — يمكنك تعديل حجم الخط والألوان والمظهر',
+    voice:         'المساعد الصوتي — اضغط على الدائرة وتكلم أو استخدم الأزرار',
+    help:          'مركز المساعدة — اضغط على أي سؤال لتظهر إجابته',
+    notifications: 'الإشعارات — هنا آخر تحديثات طلباتك ومواعيدك',
+    profile:       'حسابي — يمكنك تعديل بياناتك الشخصية ومشاهدة سجل الخدمات',
+    support:       'الدعم الفني — يمكنك الاتصال بنا أو إرسال رسالة',
+  };
+  speak(m[id] || '');
+}
+
+// ─── VOICE ───────────────────────────────────────
+function toggleVoice() {
+  if (isListening) {
+    isListening = false;
+    try { if (recognition) recognition.abort(); } catch(e) {}
+    recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    document.getElementById('vstatus').textContent = 'اضغط للبدء في التحدث';
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { document.getElementById('vstatus').textContent = '❌ استخدم Chrome'; return; }
+  isListening = true;
+  recognition = new SR();
+  recognition.lang = 'ar-EG';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 5;
+  document.getElementById('vcirc').classList.add('listen');
+  document.getElementById('vcirc').textContent = '⏹️';
+  document.getElementById('vstatus').textContent = '🎙️ بيستمع... تكلم دلوقتي';
+  recognition.onresult = function(event) {
+    let allText = '';
+    for (let i=0;i<event.results.length;i++) for (let j=0;j<event.results[i].length;j++) allText+=' '+event.results[i][j].transcript;
+    allText = allText.trim();
+    document.getElementById('vstatus').textContent = '✅ سمعت: "' + allText + '"';
+    handleVoiceCommand(allText);
+  };
+  recognition.onerror = function(event) {
+    isListening = false; recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    const errors = {'not-allowed':'❌ مش مسموح بالميكروفون','no-speech':'⚠️ معرفتش أسمع، حاول تاني','audio-capture':'❌ مشكلة في الميكروفون','network':'⚠️ مشكلة في الشبكة - استخدم الأزرار'};
+    document.getElementById('vstatus').textContent = errors[event.error] || '❌ ' + event.error;
+  };
+  recognition.onend = function() {
+    isListening = false; recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    const cur = document.getElementById('vstatus').textContent;
+    if (cur === '🎙️ بيستمع... تكلم دلوقتي') document.getElementById('vstatus').textContent = 'اضغط للبدء في التحدث';
+  };
+  try { recognition.start(); } catch(e) { isListening=false; recognition=null; document.getElementById('vcirc').classList.remove('listen'); document.getElementById('vcirc').textContent='🎙️'; document.getElementById('vstatus').textContent='❌ '+e.message; }
+}
+
+function handleVoiceCommand(text) {
+  const t = text.toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه').replace(/[يى]/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  setTimeout(() => {
+    if (t.includes('دكتور')||t.includes('طبيب')||t.includes('موعد')||t.includes('عياده')||t.includes('حجز')) { openSvc('doctor'); }
+    else if (t.includes('فاتوره')||t.includes('فاتورة')||t.includes('كهربا')||t.includes('ميه')||t.includes('غاز')||t.includes('دفع')) { openSvc('bills'); }
+    else if (t.includes('دوا')||t.includes('دواء')||t.includes('حبوب')||t.includes('علاج')||t.includes('صيدليه')) { openSvc('medicine'); }
+    else if (t.includes('تاكسي')||t.includes('سياره')||t.includes('سيارة')||t.includes('عربيه')||t.includes('توصيله')) { openSvc('taxi'); }
+    else if (t.includes('اكل')||t.includes('أكل')||t.includes('طعام')||t.includes('وجبه')||t.includes('جوعان')) { go('food', document.querySelectorAll('.nb')[2]); }
+    else if (t.includes('رئيسيه')||t.includes('رئيسية')||t.includes('هوم')||t.includes('البيت')) { go('home', document.querySelector('.nb')); }
+    else if (t.includes('اعداد')||t.includes('وصول')||t.includes('ليلي')||t.includes('تكبير')) { go('accessibility', document.querySelectorAll('.nb')[3]); }
+    else if (t.includes('مساعده')||t.includes('مساعدة')||t.includes('مشكله')) { go('help', document.querySelectorAll('.nb')[5]); }
+    else if (t.includes('اشعار')||t.includes('إشعار')||t.includes('تنبيه')) { go('notifications', document.querySelectorAll('.nb')[6]); }
+    else if (t.includes('حساب')||t.includes('بروفايل')||t.includes('بياناتي')) { go('profile', document.querySelectorAll('.nb')[7]); }
+    else if (t.includes('دعم')||t.includes('تواصل')||t.includes('شكوى')) { go('support', document.querySelectorAll('.nb')[8]); }
+    else {
+      document.getElementById('vstatus').textContent = '❓ معرفتش: "' + text + '"';
+      setTimeout(() => { document.getElementById('vstatus').textContent = 'جرب: "حجز دكتور" أو "فاتورة"'; }, 2000);
+    }
+  }, 100);
+}
+
+// ─── FAQ ─────────────────────────────────────────
+function toggleFaq(el) {
+  const a = el.querySelector('.faq-a'), open = el.classList.contains('op');
+  document.querySelectorAll('.faq').forEach(f => { f.classList.remove('op'); f.querySelector('.faq-a').classList.remove('op'); });
+  if (!open) { el.classList.add('op'); a.classList.add('op'); }
+}
+
+// ─── TOAST ───────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(tT); tT = setTimeout(() => t.style.display = 'none', 2500);
+}
+
+// ─── INIT ────────────────────────────────────────
+filterFood();
+</script>
+</body>
+</html>
