@@ -21,6 +21,8 @@
 .app{font-family:'Cairo',sans-serif;font-size:16px;background:var(--bg);color:var(--txt);direction:rtl;min-height:600px;transition:background .3s,color .3s}
 html{font-size:100%}
 .app *{font-size:inherit !important}
+
+/* NAV */
 .nav{background:var(--card);border-bottom:1px solid var(--bd);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:50}
 .logo{font-size:18px;font-weight:700;color:var(--pr);display:flex;align-items:center;gap:6px}
 .logo-ic{width:32px;height:32px;background:var(--pr);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
@@ -30,24 +32,36 @@ html{font-size:100%}
 .nav-acts{display:flex;gap:6px;align-items:center}
 .ic-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--txt)}
 .ic-btn:hover{background:var(--pr-l)}
+
+/* FONT BAR */
 .fbar{background:var(--pr-l);padding:7px 1rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
 .fbar label{font-size:0.75rem;color:var(--pr);font-weight:500}
 .fbar input{flex:1;max-width:160px;accent-color:var(--pr)}
 .fval{font-size:0.75rem;font-weight:700;color:var(--pr);min-width:24px}
+
+/* BACK BTN */
 .back-btn{display:none;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 14px;margin:10px 1rem 0;cursor:pointer;font-family:inherit;font-size:13px;color:var(--pr);font-weight:500;width:fit-content}
 .back-btn:hover{background:var(--pr-l)}
 .back-btn.show{display:flex}
+
+/* PAGES */
 .page{display:none;padding:1rem}
 .page.on{display:block;animation:fi .25s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
 .hero{background:linear-gradient(135deg,var(--pr),#0c447c);border-radius:16px;padding:2rem 1.5rem;color:#fff;text-align:center;margin-bottom:1.5rem}
 .hero h1{font-size:1.7rem;font-weight:700;margin-bottom:.5rem}
 .hero p{font-size:.9rem;opacity:.9;line-height:1.7;max-width:480px;margin:0 auto 1.2rem}
 .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn-w{background:#fff;color:var(--pr);border:none;border-radius:8px;padding:10px 22px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.9rem}
 .btn-o{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:10px 22px;font-family:inherit;font-weight:500;cursor:pointer;font-size:.9rem}
+
+/* SECTION TITLE */
 .stitle{font-size:1.05rem;font-weight:700;margin-bottom:1rem;color:var(--txt);display:flex;align-items:center;gap:8px}
 .stitle::after{content:'';flex:1;height:1.5px;background:var(--bd)}
+
+/* QUICK GRID */
 .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
 .qcard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1rem .75rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
 .qcard:hover{transform:translateY(-3px);border-color:var(--pr);box-shadow:0 6px 18px rgba(26,111,168,.15)}
@@ -56,6 +70,8 @@ html{font-size:100%}
 .qcard p{font-size:.72rem;color:var(--mt)}
 .qcard .ql{display:inline-block;margin-top:6px;font-size:.65rem;color:var(--pr);font-weight:500;opacity:0;transition:opacity .2s}
 .qcard:hover .ql{opacity:1}
+
+/* SERVICES GRID */
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem}
 .scard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem 1rem;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
 .scard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
@@ -68,26 +84,38 @@ html{font-size:100%}
 .scard h3{font-size:.95rem;font-weight:700;margin-bottom:4px}
 .scard p{font-size:.78rem;color:var(--mt);line-height:1.5}
 .badge{display:inline-block;margin-top:8px;background:var(--pr-l);color:var(--pr);padding:3px 10px;border-radius:16px;font-size:.65rem;font-weight:500}
+
+/* FORM CARD */
 .fcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;margin-top:1.2rem;box-shadow:var(--sh);max-width:560px}
 .fcard h3{font-size:1rem;font-weight:700;margin-bottom:1rem}
 .field{margin-bottom:1rem}
 .field label{display:block;font-weight:500;margin-bottom:4px;font-size:.85rem}
 .field input,.field select,.field textarea{width:100%;padding:10px 0.75rem;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;background:var(--bg);color:var(--txt);font-size:.875rem;transition:border .2s}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pr)}
+
+/* PRICE BOX */
 .price-box{background:var(--pr-l);border:1px solid var(--pr);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
 .price-label{font-size:.8rem;color:var(--pr);font-weight:500}
 .price-val{font-size:1.1rem;font-weight:700;color:var(--pr)}
+
+/* PAYMENT METHOD */
 .pay-opts{display:flex;gap:8px;margin-bottom:1rem}
 .pay-opt{flex:1;border:1.5px solid var(--bd);border-radius:8px;padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--card);font-family:inherit;font-size:.8rem;color:var(--txt)}
 .pay-opt:hover{border-color:var(--pr);color:var(--pr)}
 .pay-opt.sel{border-color:var(--pr);background:var(--pr-l);color:var(--pr);font-weight:700}
 .pay-opt .pi{font-size:1.3rem;display:block;margin-bottom:4px}
+
+/* SUBMIT BTN */
 .sub-btn{background:var(--pr);color:#fff;border:none;border-radius:8px;padding:0.75rem;font-family:inherit;font-weight:700;cursor:pointer;width:100%;font-size:.9rem;transition:all .2s}
 .sub-btn:hover{background:#0c447c;transform:translateY(-1px)}
+
+/* SUCCESS */
 .succ{display:none;background:var(--ac-l);border:2px solid var(--ac);border-radius:var(--r);padding:1.2rem;text-align:center;margin-top:.8rem}
 .succ.show{display:block;animation:fi .3s}
 .succ-ic{font-size:2.2rem;margin-bottom:6px}
 .succ h4{color:var(--ac);font-weight:700}
+
+/* FOOD PAGE */
 .health-card{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--sh)}
 .health-card h3{font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:var(--txt)}
 .checkbox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -102,6 +130,8 @@ html{font-size:100%}
 .food-price{font-size:.75rem;color:var(--pr);font-weight:500}
 .food-safe{font-size:.65rem;color:var(--ac);margin-top:2px}
 .empty-msg{text-align:center;padding:1.5rem;color:var(--mt);font-size:.85rem}
+
+/* ACCESSIBILITY PAGE */
 .access-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem}
 .acard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem;box-shadow:var(--sh)}
 .acard h3{font-size:.9rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
@@ -117,6 +147,8 @@ html{font-size:100%}
 .cswatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .2s}
 .cswatch:hover{transform:scale(1.15)}
 .cswatch.sel{border-color:var(--txt)}
+
+/* VOICE PAGE */
 .vc{max-width:520px;margin:0 auto;text-align:center}
 .vcirc{width:140px;height:140px;border-radius:50%;background:var(--pr);margin:1.5rem auto;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:3rem}
 .vcirc.listen{animation:pulse 1.5s infinite;background:#e24b4a}
@@ -128,6 +160,8 @@ html{font-size:100%}
 .ckey{background:var(--pr-l);color:var(--pr);padding:2px 8px;border-radius:5px;font-weight:700;font-size:.72rem;white-space:nowrap}
 .vbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
 .vbtn{background:var(--pr-l);color:var(--pr);border:none;padding:8px 14px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:.78rem}
+
+/* HELP / FAQ */
 .faq-list{display:flex;flex-direction:column;gap:8px}
 .faq{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
 .faq-q{padding:.9rem 1rem;cursor:pointer;display:flex;justify-content:space-between;font-weight:500;font-size:.87rem;transition:background .2s}
@@ -136,6 +170,8 @@ html{font-size:100%}
 .faq-a.op{display:block;animation:fi .2s}
 .chev{transition:transform .2s}
 .faq.op .chev{transform:rotate(180deg)}
+
+/* NOTIFS */
 .notif-list{display:flex;flex-direction:column;gap:8px}
 .notif{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1rem;display:flex;gap:10px;box-shadow:var(--sh)}
 .notif.unread{border-right:3px solid var(--pr)}
@@ -143,15 +179,23 @@ html{font-size:100%}
 .nb2 h4{font-weight:700;margin-bottom:3px;font-size:.9rem}
 .nb2 p{font-size:.78rem;color:var(--mt)}
 .nt{font-size:.68rem;color:var(--mt);margin-top:3px}
+
+/* PROFILE */
 .ph{display:flex;align-items:center;gap:1.2rem;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem;margin-bottom:1.2rem;box-shadow:var(--sh)}
 .av{width:68px;height:68px;border-radius:50%;background:var(--pr);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;font-weight:700;flex-shrink:0}
+
+/* SUPPORT */
 .sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1.2rem}
 .supc{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
 .supc:hover{transform:translateY(-2px);border-color:var(--pr)}
 .supc .si{font-size:2rem;margin-bottom:8px}
 .supc h3{font-size:.88rem;font-weight:700;margin-bottom:3px}
 .supc p{font-size:.72rem;color:var(--mt)}
+
+/* TOAST */
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 20px;border-radius:24px;font-size:13px;display:none;z-index:999;white-space:nowrap}
+
+/* Online Payment */
 .pay-page-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
 .pay-page-overlay.open{display:flex;animation:fi .25s ease}
 .pay-page-box{background:var(--bg);border-radius:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.3)}
@@ -184,8 +228,10 @@ html{font-size:100%}
 </style>
 </head>
 <body>
+
 <div class="app" id="app" data-dark="0">
 
+<!-- NAV -->
 <nav class="nav">
   <div class="logo"><div class="logo-ic">♿</div> EasyAccess</div>
   <div class="nav-links">
@@ -204,6 +250,7 @@ html{font-size:100%}
   </div>
 </nav>
 
+<!-- FONT BAR -->
 <div class="fbar">
   <label>حجم الخط:</label>
   <input type="range" min="14" max="26" value="16" oninput="setFont(this.value)" id="fslider">
@@ -213,9 +260,10 @@ html{font-size:100%}
   <span style="font-size:25px;color:var(--pr)">أ</span>
 </div>
 
+<!-- BACK BUTTON -->
 <button class="back-btn" id="backBtn" onclick="goBack()">&#8592; رجوع للخلف</button>
 
-<!-- HOME -->
+<!-- ═══════════ HOME ═══════════ -->
 <div class="page on" id="page-home">
   <div class="hero">
     <h1>♿ مرحباً بك في EasyAccess</h1>
@@ -242,7 +290,7 @@ html{font-size:100%}
   </div>
 </div>
 
-<!-- SERVICES -->
+<!-- ═══════════ SERVICES ═══════════ -->
 <div class="page" id="page-services">
   <div class="stitle">🛎️ الخدمات المتاحة</div>
   <div class="sgrid">
@@ -253,53 +301,29 @@ html{font-size:100%}
     <div class="scard food" onclick="go('food',document.querySelectorAll('.nb')[2])"><span class="sicon">🍽️</span><h3>طلب أكل صحي</h3><p>وجبات مناسبة لحالتك الصحية مع توصيل</p><span class="badge" style="background:#f5f3ff;color:#7c3aed">جديد!</span></div>
   </div>
 
-  <!-- BILLS FORM — أسعار 2026 واقعية -->
+  <!-- BILLS FORM -->
   <div class="fcard" id="form-bills" style="display:none">
     <h3>💡 دفع الفواتير</h3>
-    <div class="field"><label>نوع الفاتورة</label>
-      <select onchange="calcBill(this)">
-        <option value="850">كهرباء (متوسط شهري)</option>
-        <option value="320">مياه (متوسط شهري)</option>
-        <option value="180">غاز (متوسط شهري)</option>
-        <option value="650">تليفون / إنترنت</option>
-      </select>
-    </div>
+    <div class="field"><label>نوع الفاتورة</label><select onchange="calcBill(this)"><option value="120">كهرباء</option><option value="85">مياه</option><option value="60">غاز</option><option value="150">تليفون</option></select></div>
     <div class="field"><label>رقم العداد / الاشتراك</label><input type="text" placeholder="أدخل رقم العداد"></div>
-    <div class="field"><label>عدد الأشهر</label><input type="number" value="1" min="1" oninput="updateBillPrice()" id="billQty"></div>
-    <div class="price-box"><span class="price-label">💰 المبلغ المطلوب</span><span class="price-val" id="bill-price">850 جنيه</span></div>
+    <div class="field"><label>الكمية / عدد الوحدات</label><input type="number" value="1" min="1" oninput="updateBillPrice()" id="billQty"></div>
+    <div class="price-box"><span class="price-label">💰 المبلغ المطلوب</span><span class="price-val" id="bill-price">120 جنيه</span></div>
     <div class="field"><label>طريقة الدفع</label></div>
     <div class="pay-opts">
       <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند التسليم</button>
       <button class="pay-opt" onclick="selPayOnline(this,'bills')"><span class="pi">💳</span>أونلاين</button>
-      <button class="pay-opt" onclick="selPayWallet(this,'bills')"><span class="pi">📱</span>محفظة إلكترونية</button>
-    </div>
+      <button class="pay-opt" onclick="selPayWallet(this,'bills')"><span class="pi">📱</span>محفظة إلكترونية</button>    </div>
     <button class="sub-btn" onclick="submit('bill-succ')">✅ ادفع الآن</button>
     <div class="succ" id="bill-succ"><div class="succ-ic">✅</div><h4>تم الدفع بنجاح!</h4><p style="color:var(--ac);font-size:.8rem">سيصلك إيصال على هاتفك</p></div>
   </div>
 
-  <!-- DOCTOR FORM — أسعار 2026 -->
+  <!-- DOCTOR FORM -->
   <div class="fcard" id="form-doctor" style="display:none">
     <h3>🏥 حجز دكتور</h3>
-    <div class="field"><label>التخصص</label>
-      <select onchange="calcDoctor(this)">
-        <option value="1500">قلب وأوعية دموية</option>
-        <option value="1200">عظام ومفاصل</option>
-        <option value="800">باطنة وأمراض عامة</option>
-        <option value="900">عيون</option>
-        <option value="700">أطفال</option>
-        <option value="1800">أشعة وتحاليل</option>
-      </select>
-    </div>
+    <div class="field"><label>التخصص</label><select onchange="calcDoctor(this)"><option value="200">قلب وأوعية دموية</option><option value="180">عظام</option><option value="150">باطنة</option><option value="160">عيون</option><option value="140">أطفال</option></select></div>
     <div class="field"><label>التاريخ المطلوب</label><input type="date"></div>
-    <div class="field"><label>الوقت المفضل</label>
-      <select>
-        <option>صباح (9-12)</option>
-        <option>ظهر (12-3)</option>
-        <option>عصر (3-6)</option>
-        <option>مساء (6-9)</option>
-      </select>
-    </div>
-    <div class="price-box"><span class="price-label">💰 سعر الكشف</span><span class="price-val" id="doc-price">1500 جنيه</span></div>
+    <div class="field"><label>الوقت المفضل</label><select><option>صباح (9-12)</option><option>ظهر (12-3)</option><option>عصر (3-6)</option><option>مساء (6-9)</option></select></div>
+    <div class="price-box"><span class="price-label">💰 سعر الكشف</span><span class="price-val" id="doc-price">200 جنيه</span></div>
     <div class="field"><label>طريقة الدفع</label></div>
     <div class="pay-opts">
       <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الكشف</button>
@@ -310,16 +334,16 @@ html{font-size:100%}
     <div class="succ" id="doc-succ"><div class="succ-ic">🎉</div><h4>تم الحجز بنجاح!</h4><p style="color:var(--ac);font-size:.8rem">ستصلك تفاصيل الموعد على هاتفك</p></div>
   </div>
 
-  <!-- MEDICINE FORM — أسعار 2026 -->
+  <!-- MEDICINE FORM -->
   <div class="fcard" id="form-medicine" style="display:none">
     <h3>💊 طلب أدوية</h3>
     <div class="field">
       <label>اسم الدواء</label>
       <select id="medSelect" onchange="handleMedChange(this.value)">
-        <option value="85|باراسيتامول 500mg">باراسيتامول 500mg (85 جنيه)</option>
-        <option value="380|أموكسيسيلين">أموكسيسيلين (380 جنيه)</option>
-        <option value="95|أسبرين 100mg">أسبرين 100mg (95 جنيه)</option>
-        <option value="320|ميتفورمين">ميتفورمين (320 جنيه)</option>
+        <option value="45|باراسيتامول 500mg">باراسيتامول 500mg (45 جنيه)</option>
+        <option value="120|أموكسيسيلين">أموكسيسيلين (120 جنيه)</option>
+        <option value="85|أسبرين 100mg">أسبرين 100mg (85 جنيه)</option>
+        <option value="200|ميتفورمين">ميتفورمين (200 جنيه)</option>
         <option value="custom">🔍 أخرى - اكتب اسم الدواء</option>
       </select>
       <div id="customMedSection" style="display:none;margin-top:10px">
@@ -331,7 +355,7 @@ html{font-size:100%}
     </div>
     <div class="field"><label>الكمية</label><input type="number" value="1" min="1" id="medQty" oninput="updateMedTotal()"></div>
     <div class="field"><label>عنوان التوصيل</label><input type="text" placeholder="أدخل عنوانك بالتفصيل"></div>
-    <div class="price-box"><span class="price-label">💰 سعر الدواء + التوصيل (45 جنيه)</span><span class="price-val" id="med-price">130 جنيه</span></div>
+    <div class="price-box"><span class="price-label">💰 سعر الدواء + التوصيل (20 جنيه)</span><span class="price-val" id="med-price">65 جنيه</span></div>
     <div class="field"><label>طريقة الدفع</label></div>
     <div class="pay-opts">
       <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الاستلام</button>
@@ -342,31 +366,24 @@ html{font-size:100%}
     <div class="succ" id="med-succ"><div class="succ-ic">🛵</div><h4>طلبك في الطريق!</h4><p style="color:var(--ac);font-size:.8rem">التوصيل خلال 45-60 دقيقة</p></div>
   </div>
 
-  <!-- TAXI FORM — أسعار 2026 -->
+  <!-- TAXI FORM -->
   <div class="fcard" id="form-taxi" style="display:none">
     <h3>🚗 طلب تاكسي</h3>
     <div class="field"><label>موقعك الحالي</label><input type="text" placeholder="أدخل عنوانك"></div>
     <div class="field"><label>الوجهة</label><input type="text" placeholder="إلى أين تريد الذهاب؟"></div>
-    <div class="field"><label>نوع السيارة</label>
-      <select onchange="calcTaxi(this)">
-        <option value="150">عادي (ميكروباص / أبيض)</option>
-        <option value="250">مكيف (سيارة خاصة)</option>
-        <option value="500">مرسيدس / VIP</option>
-      </select>
-    </div>
-    <div class="price-box"><span class="price-label">💰 سعر الرحلة (تقريبي)</span><span class="price-val" id="taxi-price">150 جنيه</span></div>
+    <div class="field"><label>نوع السيارة</label><select onchange="calcTaxi(this)"><option value="25">عادي</option><option value="40">مكيف</option><option value="80">مرسيدس</option></select></div>
+    <div class="price-box"><span class="price-label">💰 سعر الرحلة (تقريبي)</span><span class="price-val" id="taxi-price">25 جنيه</span></div>
     <div class="field"><label>طريقة الدفع</label></div>
     <div class="pay-opts">
       <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>كاش للسائق</button>
       <button class="pay-opt" onclick="selPayOnline(this,'taxi')"><span class="pi">💳</span>أونلاين</button>
-      <button class="pay-opt" onclick="selPayWallet(this,'taxi')"><span class="pi">📱</span>محفظة إلكترونية</button>
-    </div>
+<button class="pay-opt" onclick="selPayWallet(this,'taxi')"><span class="pi">📱</span>محفظة إلكترونية</button>    </div>
     <button class="sub-btn" onclick="submit('taxi-succ')">🚗 احجز السيارة</button>
-    <div class="succ" id="taxi-succ"><div class="succ-ic">🚗</div><h4>السيارة في طريقها!</h4><p style="color:var(--ac);font-size:.8rem">وقت الوصول: 5-10 دقائق</p></div>
+    <div class="succ" id="taxi-succ"><div class="succ-ic">🚗</div><h4>السيارة في طريقها!</h4><p style="color:var(--ac);font-size:.8rem">وقت الوصول: 5 دقائق</p></div>
   </div>
 </div>
 
-<!-- FOOD PAGE — أسعار 2026 -->
+<!-- ═══════════ FOOD PAGE ═══════════ -->
 <div class="page" id="page-food">
   <div class="stitle">🍽️ طلب أكل صحي</div>
   <div class="health-card">
@@ -389,7 +406,7 @@ html{font-size:100%}
     <h3>🍽️ تأكيد الطلب</h3>
     <div id="selected-foods-summary" style="margin-bottom:1rem;font-size:.85rem;color:var(--txt);line-height:1.8"></div>
     <div class="field"><label>عنوان التوصيل</label><input type="text" placeholder="أدخل عنوانك بالتفصيل"></div>
-    <div class="price-box"><span class="price-label">💰 إجمالي الطلب + توصيل (35 جنيه)</span><span class="price-val" id="food-total">35 جنيه</span></div>
+    <div class="price-box"><span class="price-label">💰 إجمالي الطلب + توصيل (15 جنيه)</span><span class="price-val" id="food-total">15 جنيه</span></div>
     <div class="field"><label>طريقة الدفع</label></div>
     <div class="pay-opts">
       <button class="pay-opt sel" onclick="selPay(this)"><span class="pi">💵</span>عند الاستلام</button>
@@ -401,7 +418,7 @@ html{font-size:100%}
   </div>
 </div>
 
-<!-- ACCESSIBILITY -->
+<!-- ═══════════ ACCESSIBILITY ═══════════ -->
 <div class="page" id="page-accessibility">
   <div class="stitle">⚙️ إعدادات إمكانية الوصول</div>
   <div class="access-grid">
@@ -439,7 +456,7 @@ html{font-size:100%}
   </div>
 </div>
 
-<!-- VOICE -->
+<!-- ═══════════ VOICE PAGE ═══════════ -->
 <div class="page" id="page-voice">
   <div class="vc">
     <div class="stitle" style="justify-content:center">🎙️ المساعد الصوتي</div>
@@ -467,7 +484,7 @@ html{font-size:100%}
   </div>
 </div>
 
-<!-- HELP -->
+<!-- ═══════════ HELP ═══════════ -->
 <div class="page" id="page-help">
   <div class="stitle">❓ مركز المساعدة</div>
   <div class="faq-list">
@@ -475,23 +492,23 @@ html{font-size:100%}
     <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>💡 كيف أكبّر الخط؟</span><em class="chev">▼</em></div><div class="faq-a">في الشريط الأزرق أعلى الصفحة، اسحب المؤشر يميناً لتكبير الخط ويساراً لتصغيره.</div></div>
     <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>🌙 كيف أفعّل الوضع الليلي؟</span><em class="chev">▼</em></div><div class="faq-a">اضغط على زر "🌙" في أعلى الصفحة أو من صفحة "إمكانية الوصول".</div></div>
     <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>🍽️ كيف أطلب أكل مناسب لحالتي الصحية؟</span><em class="chev">▼</em></div><div class="faq-a">اذهب لصفحة "طلب أكل"، اختر أمراضك أو حساسياتك، وسيعرض الموقع الأكلات المناسبة لك فقط. اختر ما تريد واضغط "اطلب الآن".</div></div>
-    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>💰 إيه طرق الدفع المتاحة؟</span><em class="chev">▼</em></div><div class="faq-a">في كل خدمة، تقدر تختار: الدفع عند الاستلام (كاش)، الدفع أونلاين بكارت، أو المحفظة الإلكترونية (فودافون كاش / اورنج كاش / اتصالات كاش).</div></div>
+    <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>💰 إيه طرق الدفع المتاحة؟</span><em class="chev">▼</em></div><div class="faq-a">في كل خدمة، تقدر تختار: الدفع عند الاستلام (كاش)، الدفع أونلاين بكارت، أو المحفظة الإلكترونية.</div></div>
     <div class="faq" onclick="toggleFaq(this)"><div class="faq-q"><span>↩️ إزاي أرجع للصفحة اللي قبلها؟</span><em class="chev">▼</em></div><div class="faq-a">في أي صفحة هتلاقي زرار "رجوع للخلف" أعلى الصفحة. اضغطه وهترجع للصفحة اللي كنت فيها.</div></div>
   </div>
 </div>
 
-<!-- NOTIFICATIONS -->
+<!-- ═══════════ NOTIFICATIONS ═══════════ -->
 <div class="page" id="page-notifications">
   <div class="stitle">🔔 الإشعارات</div>
   <div class="notif-list">
-    <div class="notif unread"><span class="ni">🏥</span><div class="nb2"><h4>تأكيد موعد الدكتور</h4><p>موعدك - الأحد 20 مارس الساعة 10 صباحاً — سعر الكشف 1500 جنيه</p><div class="nt">منذ ساعتين</div></div></div>
-    <div class="notif unread"><span class="ni">💊</span><div class="nb2"><h4>طلب الأدوية في الطريق</h4><p>طلبك رقم #4521 سيصلك خلال 45 دقيقة</p><div class="nt">منذ 3 ساعات</div></div></div>
+    <div class="notif unread"><span class="ni">🏥</span><div class="nb2"><h4>تأكيد موعد الدكتور</h4><p>موعدك - الأحد 20 مارس الساعة 10 صباحاً</p><div class="nt">منذ ساعتين</div></div></div>
+    <div class="notif unread"><span class="ni">💊</span><div class="nb2"><h4>طلب الأدوية في الطريق</h4><p>طلبك رقم #4521 سيصلك خلال 30 دقيقة</p><div class="nt">منذ 3 ساعات</div></div></div>
     <div class="notif"><span class="ni">🍽️</span><div class="nb2"><h4>وجبتك وصلت!</h4><p>تم توصيل طلب الأكل بنجاح</p><div class="nt">البارحة، 1:30 م</div></div></div>
-    <div class="notif"><span class="ni">💡</span><div class="nb2"><h4>تم الدفع بنجاح</h4><p>فاتورة الكهرباء 850 جنيه — أونلاين</p><div class="nt">البارحة، 4:30 م</div></div></div>
+    <div class="notif"><span class="ni">💡</span><div class="nb2"><h4>تم الدفع بنجاح</h4><p>فاتورة الكهرباء 420 جنيه - أونلاين</p><div class="nt">البارحة، 4:30 م</div></div></div>
   </div>
 </div>
 
-<!-- PROFILE -->
+<!-- ═══════════ PROFILE ═══════════ -->
 <div class="page" id="page-profile">
   <div class="stitle">👤 حسابي</div>
   <div class="ph">
@@ -509,16 +526,16 @@ html{font-size:100%}
     <div class="acard">
       <h3>📊 سجل الخدمات</h3>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>💡 فاتورة كهرباء - 850 ج</span><span style="color:var(--mt)">20/3</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>🏥 حجز دكتور قلب - 1500 ج</span><span style="color:var(--mt)">15/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>💡 فاتورة كهرباء - أونلاين</span><span style="color:var(--mt)">20/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>🏥 حجز دكتور قلب</span><span style="color:var(--mt)">15/3</span></div>
         <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span>🍽️ طلب أكل صحي</span><span style="color:var(--mt)">10/3</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.82rem"><span>🚗 تاكسي - 150 ج كاش</span><span style="color:var(--mt)">5/3</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.82rem"><span>🚗 تاكسي - كاش</span><span style="color:var(--mt)">5/3</span></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SUPPORT -->
+<!-- ═══════════ SUPPORT ═══════════ -->
 <div class="page" id="page-support">
   <div class="stitle">📞 الدعم الفني</div>
   <div class="sup-grid">
@@ -535,7 +552,7 @@ html{font-size:100%}
   </div>
 </div>
 
-<!-- ONLINE PAYMENT OVERLAY -->
+<!-- ═══════════ ONLINE PAYMENT OVERLAY ═══════════ -->
 <div class="pay-page-overlay" id="payOverlay" onclick="closePayIfOutside(event)">
   <div class="pay-page-box">
     <div class="pay-top">
@@ -547,7 +564,7 @@ html{font-size:100%}
         <div class="order-summary-box">
           <div class="order-row"><span id="py-lbl">الخدمة</span><span id="py-name">—</span></div>
           <div class="order-row"><span>سعر الخدمة</span><span id="py-price">—</span></div>
-          <div class="order-row"><span>رسوم المعالجة</span><span>15 جنيه</span></div>
+          <div class="order-row"><span>رسوم المعالجة</span><span>5 جنيه</span></div>
           <div class="order-row total"><span>الإجمالي</span><span id="py-total">—</span></div>
         </div>
         <div class="card-visual">
@@ -604,6 +621,8 @@ html{font-size:100%}
           <div class="order-row"><span>سعر الخدمة</span><span id="wl-price">—</span></div>
           <div class="order-row total" style="color:#7c3aed;border-color:#7c3aed"><span>الإجمالي</span><span id="wl-total">—</span></div>
         </div>
+
+        <!-- اختيار نوع المحفظة -->
         <div class="field">
           <label>اختر المحفظة</label>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px">
@@ -612,34 +631,47 @@ html{font-size:100%}
             <button class="pay-opt" onclick="selWalletType(this,'اتصالات كاش')"><span class="pi">🟢</span>اتصالات كاش</button>
           </div>
         </div>
+
         <div class="field">
           <label>رقم المحفظة (رقم هاتفك)</label>
-          <input type="tel" id="wl-phone" placeholder="01XXXXXXXXX" maxlength="11" oninput="this.value=this.value.replace(/\D/g,'')">
+          <input type="tel" id="wl-phone" placeholder="01XXXXXXXXX" maxlength="11"
+                 oninput="this.value=this.value.replace(/\D/g,'')">
         </div>
         <div class="field">
           <label>رقم التأكيد (PIN)</label>
-          <input type="password" id="wl-pin" placeholder="••••" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'')">
+          <input type="password" id="wl-pin" placeholder="••••" maxlength="6"
+                 oninput="this.value=this.value.replace(/\D/g,'')">
         </div>
+
         <div class="sec-badges">
           <span class="sec-badge">🔒 مشفر</span>
           <span class="sec-badge">✅ آمن 100%</span>
           <span class="sec-badge">⚡ فوري</span>
         </div>
-        <button class="pay-submit-btn" id="walletSubmitBtn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)" onclick="doWalletPayment()">📱 ادفع الآن</button>
+
+        <button class="pay-submit-btn" id="walletSubmitBtn"
+                style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"
+                onclick="doWalletPayment()">
+          📱 ادفع الآن
+        </button>
         <div style="text-align:center;margin-top:.6rem">
           <button onclick="closeWallet()" style="background:none;border:none;color:var(--mt);font-family:inherit;font-size:.8em;cursor:pointer;text-decoration:underline">↩️ رجوع وتغيير طريقة الدفع</button>
         </div>
       </div>
+
       <div class="pay-processing" id="walletProcessing">
         <div class="spinner" style="border-top-color:#7c3aed;border-color:#ede9fe"></div>
         <h3 style="font-size:.95em;font-weight:700;margin-bottom:.4rem">جاري إرسال طلب الدفع...</h3>
         <p style="font-size:.82em;color:var(--mt)">هيوصلك كود تأكيد على هاتفك</p>
       </div>
+
       <div class="pay-success" id="walletSuccess">
         <div class="success-circle" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">✓</div>
         <h3 style="font-size:1.05em;font-weight:700;color:#7c3aed;margin-bottom:.5rem">تم الدفع بنجاح! 🎉</h3>
         <p id="wl-success-msg" style="font-size:.85em;color:var(--mt);line-height:1.6;margin-bottom:.75rem"></p>
-        <div class="ref-box" style="background:#f5f3ff;border-color:#7c3aed;color:#7c3aed">رقم العملية: #WL-<span id="wl-ref"></span></div>
+        <div class="ref-box" style="background:#f5f3ff;border-color:#7c3aed;color:#7c3aed">
+          رقم العملية: #WL-<span id="wl-ref"></span>
+        </div>
         <button class="back-home-btn" style="margin-top:1rem" onclick="afterWalletSuccess()">🏠 العودة للرئيسية</button>
       </div>
     </div>
@@ -649,453 +681,525 @@ html{font-size:100%}
 <div id="toast"></div>
 
 <script>
-let navHistory=[];let ttsOn=false;let selectedFoods={};
-// أسعار الفواتير 2026
-let billBase=850;
-let medBasePrice=85;
-let currentMedName='باراسيتامول 500mg';
-let currentPayService={};let paySuccessId='';
-let recognition=null;let isListening=false;let retryCount=0;let tT;
+// ─── STATE ───────────────────────────────────────
+let navHistory  = [];
+let ttsOn       = false;
+let selectedFoods = {};
+let billBase    = 120;
+let medBasePrice = 45;
+let currentMedName = 'باراسيتامول 500mg';
+let currentPayService = {};
+let paySuccessId = '';
+let recognition  = null;
+let isListening  = false;
+let retryCount   = 0;
+let tT;
 
-// أسعار الأكل 2026 — واقعية
-const FOODS=[
-  {name:"شوربة عدس",emoji:"🍲",price:95},
-  {name:"صدر فراخ مشوي",emoji:"🍗",price:185},
-  {name:"سلطة خضراء",emoji:"🥗",price:75},
-  {name:"أرز بالخضار",emoji:"🍚",price:110},
-  {name:"سمك مشوي",emoji:"🐟",price:250},
-  {name:"بيض مسلوق",emoji:"🥚",price:55},
-  {name:"خضار مطبوخة",emoji:"🥦",price:90},
-  {name:"شوربة فراخ",emoji:"🍜",price:120},
-  {name:"جبنة قريش بالعسل",emoji:"🧀",price:70},
-  {name:"سلطة فواكه",emoji:"🍓",price:85},
-  {name:"كبدة بالطماطم",emoji:"🥩",price:165},
-  {name:"بطاطس مسلوقة",emoji:"🥔",price:65},
+// ─── DATA ────────────────────────────────────────
+const FOODS = [
+  {name:"شوربة عدس",emoji:"🍲",price:35},
+  {name:"صدر فراخ مشوي",emoji:"🍗",price:65},
+  {name:"سلطة خضراء",emoji:"🥗",price:30},
+  {name:"أرز بالخضار",emoji:"🍚",price:40},
+  {name:"سمك مشوي",emoji:"🐟",price:80},
+  {name:"بيض مسلوق",emoji:"🥚",price:20},
+  {name:"خضار مطبوخة",emoji:"🥦",price:35},
+  {name:"شوربة فراخ",emoji:"🍜",price:45},
+  {name:"جبنة قريش بالعسل",emoji:"🧀",price:25},
+  {name:"سلطة فواكه",emoji:"🍓",price:30},
+  {name:"كبدة بالطماطم",emoji:"🥩",price:55},
+  {name:"بطاطس مسلوقة",emoji:"🥔",price:25},
 ];
 
-const FOOD_RULES={
-  diabetes:["سلطة فواكه"],
-  pressure:[],heart:[],
-  kidney:["كبدة بالطماطم"],
-  gluten:["أرز بالخضار"],
-  lactose:["بيض مسلوق","جبنة قريش بالعسل"],
-  nuts:[],
-  seafood:["سمك مشوي","سلطة خضراء"],
+const FOOD_RULES = {
+  diabetes: ["سلطة فواكه"],
+  pressure: [],
+  heart:    [],
+  kidney:   ["كبدة بالطماطم"],
+  gluten:   ["أرز بالخضار"],
+  lactose:  ["بيض مسلوق","جبنة قريش بالعسل"],
+  nuts:     [],
+  seafood:  ["سمك مشوي","سلطة خضراء"],
 };
 
-// أسعار الأدوية المصرية 2026 — واقعية
-const EGYPTIAN_MEDICINES={
-  'كونجستال':180,'زيتون':120,'بانادول':85,'بانادول اكسترا':110,
-  'كلاريتين':190,'فلوكسيل':320,'نوفاموكس':280,'سلفاميد':150,
-  'دوسيلينا':310,'لوراتادين':115,'سيبراكس':260,'أوموكلار':390,
-  'كافيتين':75,'سبراموكس':320,'دالاسين':480,'تريمن':200,
-  'فينتولين':270,'بيبرون':145,'أنفليكس':190,'كلوسيل':220,
-  'زيادون':120,'سيتالجين':105,'أوكسي':380,'كلافاموكس':430,
-  'أزيثروماكس':520,'سيبرو':295,'ليكوفلوكس':350,'أوروفلوكس':245,
-  'نيوفلور':195,'سلفاكسين':175,'تريموكس':265,'سينجستال':210,
-  'كلارو':170,'أوغمنتين':410,'زيثروماكس':465
+const EGYPTIAN_MEDICINES = {
+  'كونجستال':65,'زيتون':45,'بانادول':35,'بانادول اكسترا':48,
+  'كلاريتين':75,'فلوكسيل':120,'نوفاموكس':95,'سلفاميد':55,
+  'دوسيلينا':110,'لوراتادين':40,'سيبراكس':85,'أوموكلار':130,
+  'كافيتين':28,'سبراموكس':105,'دالاسين':160,'تريمن':70,
+  'فينتولين':90,'بيبرون':52,'أنفليكس':68,'كلوسيل':78,
+  'زيادون':42,'سيتالجين':38,'أوكسي':125,'كلافاموكس':145,
+  'أزيثروماكس':175,'سيبرو':98,'ليكوفلوكس':115,'أوروفلوكس':82,
+  'نيوفلور':67,'سلفاكسين':59,'تريموكس':88,'سينجستال':72,
+  'كلارو':58,'أوغمنتين':135,'زيثروماكس':155
 };
 
-// NAV
-function go(id,btn){
-  const cur=document.querySelector('.page.on');
-  if(cur)navHistory.push(cur.id.replace('page-',''));
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  document.getElementById('page-'+id).classList.add('on');
-  if(btn)btn.classList.add('on');
-  document.getElementById('backBtn').classList.toggle('show',id!=='home');
+// ─── NAVIGATION ──────────────────────────────────
+function go(id, btn) {
+  const cur = document.querySelector('.page.on');
+  if (cur) navHistory.push(cur.id.replace('page-',''));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('page-' + id).classList.add('on');
+  if (btn) btn.classList.add('on');
+  document.getElementById('backBtn').classList.toggle('show', id !== 'home');
   hideAllForms();
-  if(ttsOn)speakPage(id);
+  if (ttsOn) speakPage(id);
 }
-function goBack(){
-  if(navHistory.length===0){go('home',document.querySelector('.nb'));return;}
-  const prev=navHistory.pop();
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  document.getElementById('page-'+prev).classList.add('on');
-  const btn=document.querySelector(`.nb[onclick*="'${prev}'"]`);
-  if(btn)btn.classList.add('on');
-  document.getElementById('backBtn').classList.toggle('show',prev!=='home');
+
+function goBack() {
+  if (navHistory.length === 0) { go('home', document.querySelector('.nb')); return; }
+  const prev = navHistory.pop();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('page-' + prev).classList.add('on');
+  const btn = document.querySelector(`.nb[onclick*="'${prev}'"]`);
+  if (btn) btn.classList.add('on');
+  document.getElementById('backBtn').classList.toggle('show', prev !== 'home');
 }
-function hideAllForms(){
-  ['bills','doctor','medicine','taxi'].forEach(t=>{
-    const f=document.getElementById('form-'+t);if(f)f.style.display='none';
+
+function hideAllForms() {
+  ['bills','doctor','medicine','taxi'].forEach(t => {
+    const f = document.getElementById('form-' + t);
+    if (f) f.style.display = 'none';
   });
 }
-const SVC_NAMES={
-  bills:'دفع الفواتير — اختر نوع الفاتورة وعدد الأشهر',
-  doctor:'حجز دكتور — اختر التخصص والتاريخ والوقت',
-  medicine:'طلب أدوية — اختر الدواء والكمية وأدخل عنوانك',
-  taxi:'طلب تاكسي — أدخل موقعك والوجهة',
+
+const SVC_NAMES = {
+  bills:    'دفع الفواتير — يمكنك الآن اختيار نوع الفاتورة وإدخال رقم العداد والضغط على ادفع الآن',
+  doctor:   'حجز دكتور — اختر التخصص والتاريخ والوقت المناسب ثم اضغط احجز الموعد',
+  medicine: 'طلب أدوية — اختر الدواء والكمية وأدخل عنوانك ثم اضغط اطلب التوصيل',
+  taxi:     'طلب تاكسي — أدخل موقعك والوجهة واختر نوع السيارة ثم اضغط احجز السيارة',
 };
-function openSvc(type){
-  go('services',document.querySelectorAll('.nb')[1]);
-  setTimeout(()=>{
+
+function openSvc(type) {
+  go('services', document.querySelectorAll('.nb')[1]);
+  setTimeout(() => {
     hideAllForms();
-    const f=document.getElementById('form-'+type);
-    if(f){f.style.display='block';f.scrollIntoView({behavior:'smooth',block:'start'});}
-    ['bill-succ','doc-succ','med-succ','taxi-succ'].forEach(id=>{
-      const el=document.getElementById(id);if(el)el.classList.remove('show');
+    const f = document.getElementById('form-' + type);
+    if (f) { f.style.display = 'block'; f.scrollIntoView({behavior:'smooth',block:'start'}); }
+    ['bill-succ','doc-succ','med-succ','taxi-succ'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.remove('show');
     });
-    if(ttsOn)speak(SVC_NAMES[type]||'');
-  },150);
+    if (ttsOn) speak(SVC_NAMES[type] || '');
+  }, 150);
 }
 
-// PAYMENT
-function selPay(btn){
-  btn.closest('.pay-opts').querySelectorAll('.pay-opt').forEach(b=>b.classList.remove('sel'));
+// ─── PAYMENT ─────────────────────────────────────
+function selPay(btn) {
+  btn.closest('.pay-opts').querySelectorAll('.pay-opt').forEach(b => b.classList.remove('sel'));
   btn.classList.add('sel');
 }
-function selPayOnline(btn,svcType){
+
+function selPayOnline(btn, svcType) {
   selPay(btn);
-  const prices={
-    bills:()=>billBase*(parseInt(document.getElementById('billQty').value)||1),
-    doctor:()=>parseInt(document.getElementById('doc-price').textContent)||1500,
-    med:()=>parseInt(document.getElementById('med-price').textContent)||130,
-    taxi:()=>parseInt(document.getElementById('taxi-price').textContent)||150,
-    food:()=>parseInt(document.getElementById('food-total').textContent)||35,
+  const prices = {
+    bills:  () => billBase * (parseInt(document.getElementById('billQty').value) || 1),
+    doctor: () => parseInt(document.getElementById('doc-price').textContent) || 200,
+    med:    () => parseInt(document.getElementById('med-price').textContent) || 65,
+    taxi:   () => parseInt(document.getElementById('taxi-price').textContent) || 25,
+    food:   () => parseInt(document.getElementById('food-total').textContent) || 15,
   };
-  const labels={bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
-  const successIds={bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
-  const price=prices[svcType]?prices[svcType]():0;
-  setTimeout(()=>openPay({name:labels[svcType]||'الخدمة',label:labels[svcType]||'الخدمة',price},successIds[svcType]),150);
+  const labels = {bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
+  const successIds = {bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
+  const price = prices[svcType] ? prices[svcType]() : 0;
+  setTimeout(() => openPay({name:labels[svcType]||'الخدمة', label:labels[svcType]||'الخدمة', price}, successIds[svcType]), 150);
 }
-function openPay(serviceObj,successElId){
-  currentPayService=serviceObj;paySuccessId=successElId;
-  document.getElementById('py-lbl').textContent=serviceObj.label||'الخدمة';
-  document.getElementById('py-name').textContent=serviceObj.name;
-  document.getElementById('py-price').textContent=serviceObj.price+' جنيه';
-  document.getElementById('py-total').textContent=(serviceObj.price+15)+' جنيه';
-  document.getElementById('paySubmitBtn').textContent='🔒 ادفع '+(serviceObj.price+15)+' جنيه الآن';
-  ['py-name-inp','py-num-inp','py-exp-inp','py-cvv-inp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  document.getElementById('py-card-num').textContent='•••• •••• •••• ••••';
-  document.getElementById('py-card-name').textContent='اسمك هنا';
-  document.getElementById('py-card-exp').textContent='MM/YY';
-  document.getElementById('payForm').style.display='block';
-  document.getElementById('payProcessing').style.display='none';
-  document.getElementById('paySuccess').style.display='none';
-  document.getElementById('paySubmitBtn').disabled=false;
+
+function openPay(serviceObj, successElId) {
+  currentPayService = serviceObj;
+  paySuccessId = successElId;
+  document.getElementById('py-lbl').textContent   = serviceObj.label || 'الخدمة';
+  document.getElementById('py-name').textContent  = serviceObj.name;
+  document.getElementById('py-price').textContent = serviceObj.price + ' جنيه';
+  document.getElementById('py-total').textContent = (serviceObj.price + 5) + ' جنيه';
+  document.getElementById('paySubmitBtn').textContent = '🔒 ادفع ' + (serviceObj.price + 5) + ' جنيه الآن';
+  ['py-name-inp','py-num-inp','py-exp-inp','py-cvv-inp'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('py-card-num').textContent  = '•••• •••• •••• ••••';
+  document.getElementById('py-card-name').textContent = 'اسمك هنا';
+  document.getElementById('py-card-exp').textContent  = 'MM/YY';
+  document.getElementById('payForm').style.display       = 'block';
+  document.getElementById('payProcessing').style.display = 'none';
+  document.getElementById('paySuccess').style.display    = 'none';
+  document.getElementById('paySubmitBtn').disabled = false;
   document.getElementById('payOverlay').classList.add('open');
 }
-function closePay(){document.getElementById('payOverlay').classList.remove('open');}
-function closePayIfOutside(e){if(e.target===document.getElementById('payOverlay'))closePay();}
-function fmtCardNum(inp){
-  let v=inp.value.replace(/\D/g,'').substring(0,16);
-  inp.value=v.match(/.{1,4}/g)?.join(' ')||v;
-  document.getElementById('py-card-num').textContent=inp.value||'•••• •••• •••• ••••';
+
+function closePay() { document.getElementById('payOverlay').classList.remove('open'); }
+function closePayIfOutside(e) { if (e.target === document.getElementById('payOverlay')) closePay(); }
+
+function fmtCardNum(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,16);
+  inp.value = v.match(/.{1,4}/g)?.join(' ') || v;
+  document.getElementById('py-card-num').textContent = inp.value || '•••• •••• •••• ••••';
 }
-function fmtExp(inp){
-  let v=inp.value.replace(/\D/g,'').substring(0,4);
-  if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2);
-  inp.value=v;
-  document.getElementById('py-card-exp').textContent=v||'MM/YY';
+
+function fmtExp(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+  inp.value = v;
+  document.getElementById('py-card-exp').textContent = v || 'MM/YY';
 }
-function doPayment(){
-  const name=document.getElementById('py-name-inp').value.trim();
-  const num=document.getElementById('py-num-inp').value.replace(/\s/g,'').replace(/\D/g,'');
-  const exp=document.getElementById('py-exp-inp').value.trim();
-  const cvv=document.getElementById('py-cvv-inp').value.trim();
-  if(!name){toast('⚠️ أدخل اسم صاحب البطاقة');return;}
-  if(num.length<16){toast('⚠️ رقم البطاقة 16 رقم');return;}
-  if(exp.length<5){toast('⚠️ أدخل تاريخ الانتهاء (MM/YY)');return;}
-  if(cvv.length<3){toast('⚠️ أدخل CVV (3 أرقام)');return;}
-  document.getElementById('paySubmitBtn').disabled=true;
-  document.getElementById('payForm').style.display='none';
-  document.getElementById('payProcessing').style.display='block';
-  setTimeout(()=>{
-    document.getElementById('payProcessing').style.display='none';
-    document.getElementById('paySuccess').style.display='block';
-    document.getElementById('py-ref').textContent=Math.floor(Math.random()*900000+100000);
-    document.getElementById('py-success-msg').textContent='تم تأكيد '+currentPayService.name+' ودفع '+(currentPayService.price+15)+' جنيه بنجاح!';
-  },2500);
+
+function doPayment() {
+  const name = document.getElementById('py-name-inp').value.trim();
+  const num  = document.getElementById('py-num-inp').value.replace(/\s/g,'').replace(/\D/g,'');
+  const exp  = document.getElementById('py-exp-inp').value.trim();
+  const cvv  = document.getElementById('py-cvv-inp').value.trim();
+  if (!name) { toast('⚠️ من فضلك أدخل اسم صاحب البطاقة'); return; }
+  if (num.length < 16) { toast('⚠️ رقم البطاقة يجب أن يكون 16 رقم'); return; }
+  if (exp.length < 5) { toast('⚠️ أدخل تاريخ الانتهاء (MM/YY)'); return; }
+  if (cvv.length < 3) { toast('⚠️ أدخل الـ CVV (3 أرقام)'); return; }
+  document.getElementById('paySubmitBtn').disabled = true;
+  document.getElementById('payForm').style.display       = 'none';
+  document.getElementById('payProcessing').style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('payProcessing').style.display = 'none';
+    document.getElementById('paySuccess').style.display    = 'block';
+    document.getElementById('py-ref').textContent = Math.floor(Math.random()*900000+100000);
+    document.getElementById('py-success-msg').textContent = 'تم تأكيد ' + currentPayService.name + ' ودفع ' + (currentPayService.price+5) + ' جنيه بنجاح!';
+  }, 2500);
 }
-function afterPaySuccess(){
+
+function afterPaySuccess() {
   closePay();
-  if(paySuccessId){const el=document.getElementById(paySuccessId);if(el){el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+  if (paySuccessId) {
+    const el = document.getElementById(paySuccessId);
+    if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
 }
 
-// PRICE CALC
-function calcBill(sel){billBase=parseInt(sel.value);updateBillPrice();}
-function updateBillPrice(){
-  const qty=parseInt(document.getElementById('billQty').value)||1;
-  document.getElementById('bill-price').textContent=(billBase*qty)+' جنيه';
+// ─── PRICE CALCULATIONS ──────────────────────────
+function calcBill(sel) { billBase = parseInt(sel.value); updateBillPrice(); }
+function updateBillPrice() {
+  const qty = parseInt(document.getElementById('billQty').value) || 1;
+  document.getElementById('bill-price').textContent = (billBase * qty) + ' جنيه';
 }
-function calcDoctor(sel){document.getElementById('doc-price').textContent=sel.value+' جنيه';}
-function calcTaxi(sel){document.getElementById('taxi-price').textContent=sel.value+' جنيه';}
-function handleMedChange(value){
-  if(value==='custom'){document.getElementById('customMedSection').style.display='block';document.getElementById('customMedName').focus();return;}
-  const[price,name]=value.split('|');
-  medBasePrice=parseInt(price);currentMedName=name;
-  document.getElementById('customMedSection').style.display='none';
-  document.getElementById('searchResult').style.display='none';
+function calcDoctor(sel) { document.getElementById('doc-price').textContent = sel.value + ' جنيه'; }
+function calcTaxi(sel) { document.getElementById('taxi-price').textContent = sel.value + ' جنيه'; }
+
+function handleMedChange(value) {
+  if (value === 'custom') {
+    document.getElementById('customMedSection').style.display = 'block';
+    document.getElementById('customMedName').focus();
+    return;
+  }
+  const [price, name] = value.split('|');
+  medBasePrice = parseInt(price);
+  currentMedName = name;
+  document.getElementById('customMedSection').style.display = 'none';
+  document.getElementById('searchResult').style.display = 'none';
   updateMedTotal();
 }
-function searchMedicineRealTime(query){
-  const resultDiv=document.getElementById('searchResult');
-  if(query.length<2){resultDiv.style.display='none';return;}
-  const cleanQuery=query.toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه').replace(/[يى]/g,'ي');
-  let found=null;
-  for(const[name,price]of Object.entries(EGYPTIAN_MEDICINES)){
-    if(name.toLowerCase().includes(cleanQuery)||cleanQuery.includes(name.toLowerCase().slice(0,4))){found={name,price};break;}
+
+function searchMedicineRealTime(query) {
+  const resultDiv = document.getElementById('searchResult');
+  if (query.length < 2) { resultDiv.style.display = 'none'; return; }
+  const cleanQuery = query.toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه').replace(/[يى]/g,'ي');
+  let found = null;
+  for (const [name, price] of Object.entries(EGYPTIAN_MEDICINES)) {
+    if (name.toLowerCase().includes(cleanQuery) || cleanQuery.includes(name.toLowerCase().slice(0,4))) {
+      found = {name, price}; break;
+    }
   }
-  if(found){
-    resultDiv.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="color:var(--pr)">${found.name}</strong><br><span style="color:var(--pr);font-size:14px">💰 ${found.price} جنيه</span></div><button onclick="selectFoundMedicine('${found.name}',${found.price})" style="background:var(--pr);color:white;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer">✅ اختر</button></div>`;
-  }else{
-    const suggestions=Object.entries(EGYPTIAN_MEDICINES).filter(([n])=>n.toLowerCase().startsWith(cleanQuery.charAt(0))).slice(0,3);
-    let html=`<div style="text-align:center;padding:10px;color:var(--mt)"><strong>⚠️ لم نجد "${query}"</strong><br><br><div style="display:flex;flex-direction:column;gap:6px">`;
-    suggestions.forEach(([name,price])=>{html+=`<button onclick="selectFoundMedicine('${name}',${price})" style="background:var(--pr-l);color:var(--pr);border:1px solid var(--pr);border-radius:6px;padding:8px;text-align:right;cursor:pointer">${name} — ${price} جنيه</button>`;});
-    html+='</div></div>';
-    resultDiv.innerHTML=html;
+  if (found) {
+    resultDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="color:var(--pr)">${found.name}</strong><br><span style="color:var(--pr);font-size:14px">💰 ${found.price} جنيه</span></div><button onclick="selectFoundMedicine('${found.name}',${found.price})" style="background:var(--pr);color:white;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer">✅ اختر</button></div>`;
+  } else {
+    const suggestions = Object.entries(EGYPTIAN_MEDICINES).filter(([n])=>n.toLowerCase().startsWith(cleanQuery.charAt(0))).slice(0,3);
+    let html = `<div style="text-align:center;padding:10px;color:var(--mt)"><strong>⚠️ لم نجد "${query}"</strong><br><br><div style="display:flex;flex-direction:column;gap:6px">`;
+    suggestions.forEach(([name,price])=>{html+=`<button onclick="selectFoundMedicine('${name}',${price})" style="background:var(--pr-l);color:var(--pr);border:1px solid var(--pr);border-radius:6px;padding:8px;text-align:right;cursor:pointer">${name} - ${price} جنيه</button>`;});
+    html += '</div></div>';
+    resultDiv.innerHTML = html;
   }
-  resultDiv.style.display='block';
+  resultDiv.style.display = 'block';
 }
-function selectFoundMedicine(name,price){
-  medBasePrice=price;currentMedName=name;
-  document.getElementById('customMedName').value=name;
-  document.getElementById('searchResult').style.display='none';
+
+function selectFoundMedicine(name, price) {
+  medBasePrice = price;
+  currentMedName = name;
+  document.getElementById('customMedName').value = name;
+  document.getElementById('searchResult').style.display = 'none';
   updateMedTotal();
-  toast('✅ تم اختيار '+name+' بسعر '+price+' جنيه');
-}
-function updateMedTotal(){
-  const qty=parseInt(document.getElementById('medQty').value)||1;
-  // توصيل 45 جنيه في 2026
-  document.getElementById('med-price').textContent=(medBasePrice*qty+45)+' جنيه';
+  toast('✅ تم اختيار ' + name + ' بسعر ' + price + ' جنيه');
 }
 
-// SUBMIT
-function submit(id){
-  const el=document.getElementById(id);
-  if(el){el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
-  if(ttsOn)speak('تم تنفيذ طلبك بنجاح');
+function updateMedTotal() {
+  const qty = parseInt(document.getElementById('medQty').value) || 1;
+  document.getElementById('med-price').textContent = (medBasePrice * qty + 20) + ' جنيه';
 }
 
-// WALLET
-let walletSuccessId='';let currentWalletService={};let selectedWalletType='فودافون كاش';
-function selWalletType(btn,type){
-  selectedWalletType=type;
-  btn.closest('div').querySelectorAll('.pay-opt').forEach(b=>b.classList.remove('sel'));
+// ─── SUBMIT ──────────────────────────────────────
+function submit(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  if (ttsOn) speak('تم تنفيذ طلبك بنجاح');
+}
+
+// ─── WALLET PAYMENT ──────────────────────────────
+let walletSuccessId = '';
+let currentWalletService = {};
+let selectedWalletType = 'فودافون كاش';
+
+function selWalletType(btn, type) {
+  selectedWalletType = type;
+  btn.closest('div').querySelectorAll('.pay-opt').forEach(b => b.classList.remove('sel'));
   btn.classList.add('sel');
 }
-function selPayWallet(btn,svcType){
+
+function selPayWallet(btn, svcType) {
   selPay(btn);
-  const prices={
-    bills:()=>billBase*(parseInt(document.getElementById('billQty').value)||1),
-    doctor:()=>parseInt(document.getElementById('doc-price').textContent)||1500,
-    med:()=>parseInt(document.getElementById('med-price').textContent)||130,
-    taxi:()=>parseInt(document.getElementById('taxi-price').textContent)||150,
-    food:()=>parseInt(document.getElementById('food-total').textContent)||35,
+  const prices = {
+    bills:  () => billBase * (parseInt(document.getElementById('billQty').value) || 1),
+    doctor: () => parseInt(document.getElementById('doc-price').textContent) || 200,
+    med:    () => parseInt(document.getElementById('med-price').textContent) || 65,
+    taxi:   () => parseInt(document.getElementById('taxi-price').textContent) || 25,
+    food:   () => parseInt(document.getElementById('food-total').textContent) || 15,
   };
-  const labels={bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
-  const successIds={bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
-  const price=prices[svcType]?prices[svcType]():0;
-  currentWalletService={name:labels[svcType]||'الخدمة',price};
-  walletSuccessId=successIds[svcType];
-  document.getElementById('wl-lbl').textContent=labels[svcType]||'الخدمة';
-  document.getElementById('wl-name').textContent=labels[svcType]||'—';
-  document.getElementById('wl-price').textContent=price+' جنيه';
-  document.getElementById('wl-total').textContent=price+' جنيه';
-  document.getElementById('walletSubmitBtn').textContent='📱 ادفع '+price+' جنيه الآن';
-  document.getElementById('wl-phone').value='';
-  document.getElementById('wl-pin').value='';
-  document.getElementById('walletForm').style.display='block';
-  document.getElementById('walletProcessing').style.display='none';
-  document.getElementById('walletSuccess').style.display='none';
-  document.getElementById('walletSubmitBtn').disabled=false;
-  selectedWalletType='فودافون كاش';
-  document.querySelectorAll('#walletOverlay .pay-opt').forEach((b,i)=>b.classList.toggle('sel',i===0));
-  setTimeout(()=>document.getElementById('walletOverlay').classList.add('open'),150);
-}
-function closeWallet(){document.getElementById('walletOverlay').classList.remove('open');}
-function closeWalletIfOutside(e){if(e.target===document.getElementById('walletOverlay'))closeWallet();}
-function doWalletPayment(){
-  const phone=document.getElementById('wl-phone').value.trim();
-  const pin=document.getElementById('wl-pin').value.trim();
-  if(phone.length<11){toast('⚠️ أدخل رقم هاتف صحيح (11 رقم)');return;}
-  if(!phone.startsWith('01')){toast('⚠️ الرقم لازم يبدأ بـ 01');return;}
-  if(pin.length<4){toast('⚠️ أدخل رقم PIN (4 أرقام على الأقل)');return;}
-  document.getElementById('walletSubmitBtn').disabled=true;
-  document.getElementById('walletForm').style.display='none';
-  document.getElementById('walletProcessing').style.display='block';
-  setTimeout(()=>{
-    document.getElementById('walletProcessing').style.display='none';
-    document.getElementById('walletSuccess').style.display='block';
-    document.getElementById('wl-ref').textContent=Math.floor(Math.random()*900000+100000);
-    document.getElementById('wl-success-msg').textContent='تم خصم '+currentWalletService.price+' جنيه من '+selectedWalletType+' بنجاح!';
-  },2500);
-}
-function afterWalletSuccess(){
-  closeWallet();
-  if(walletSuccessId){const el=document.getElementById(walletSuccessId);if(el){el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+  const labels = {bills:'دفع فاتورة',doctor:'حجز دكتور',med:'توصيل أدوية',taxi:'رحلة تاكسي',food:'وجبات مختارة'};
+  const successIds = {bills:'bill-succ',doctor:'doc-succ',med:'med-succ',taxi:'taxi-succ',food:'food-succ'};
+  const price = prices[svcType] ? prices[svcType]() : 0;
+  currentWalletService = {name: labels[svcType]||'الخدمة', price};
+  walletSuccessId = successIds[svcType];
+
+  document.getElementById('wl-lbl').textContent   = labels[svcType] || 'الخدمة';
+  document.getElementById('wl-name').textContent  = labels[svcType] || '—';
+  document.getElementById('wl-price').textContent = price + ' جنيه';
+  document.getElementById('wl-total').textContent = price + ' جنيه';
+  document.getElementById('walletSubmitBtn').textContent = '📱 ادفع ' + price + ' جنيه الآن';
+  document.getElementById('wl-phone').value = '';
+  document.getElementById('wl-pin').value   = '';
+  document.getElementById('walletForm').style.display       = 'block';
+  document.getElementById('walletProcessing').style.display = 'none';
+  document.getElementById('walletSuccess').style.display    = 'none';
+  document.getElementById('walletSubmitBtn').disabled = false;
+  selectedWalletType = 'فودافون كاش';
+  document.querySelectorAll('#walletOverlay .pay-opt').forEach((b,i) => b.classList.toggle('sel', i===0));
+  setTimeout(() => document.getElementById('walletOverlay').classList.add('open'), 150);
 }
 
-// FOOD
-function filterFood(){
-  const checked=[...document.querySelectorAll('.checkbox-grid input:checked')].map(c=>c.value);
-  const container=document.getElementById('food-results');
-  container.innerHTML='';selectedFoods={};
-  document.getElementById('food-order-form').style.display='none';
-  const allowed=FOODS.filter(f=>{
-    for(const cond of checked){if((FOOD_RULES[cond]||[]).includes(f.name))return false;}
+function closeWallet() { document.getElementById('walletOverlay').classList.remove('open'); }
+function closeWalletIfOutside(e) { if (e.target === document.getElementById('walletOverlay')) closeWallet(); }
+
+function doWalletPayment() {
+  const phone = document.getElementById('wl-phone').value.trim();
+  const pin   = document.getElementById('wl-pin').value.trim();
+  if (phone.length < 11) { toast('⚠️ أدخل رقم هاتف صحيح (11 رقم)'); return; }
+  if (!phone.startsWith('01')) { toast('⚠️ الرقم لازم يبدأ بـ 01'); return; }
+  if (pin.length < 4) { toast('⚠️ أدخل رقم PIN (4 أرقام على الأقل)'); return; }
+
+  document.getElementById('walletSubmitBtn').disabled = true;
+  document.getElementById('walletForm').style.display       = 'none';
+  document.getElementById('walletProcessing').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('walletProcessing').style.display = 'none';
+    document.getElementById('walletSuccess').style.display    = 'block';
+    document.getElementById('wl-ref').textContent = Math.floor(Math.random()*900000+100000);
+    document.getElementById('wl-success-msg').textContent =
+      'تم خصم ' + currentWalletService.price + ' جنيه من ' + selectedWalletType + ' بنجاح!';
+  }, 2500);
+}
+
+function afterWalletSuccess() {
+  closeWallet();
+  if (walletSuccessId) {
+    const el = document.getElementById(walletSuccessId);
+    if (el) { el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
+}
+
+// ─── FOOD ────────────────────────────────────────
+function filterFood() {
+  const checked = [...document.querySelectorAll('.checkbox-grid input:checked')].map(c => c.value);
+  const container = document.getElementById('food-results');
+  container.innerHTML = '';
+  selectedFoods = {};
+  document.getElementById('food-order-form').style.display = 'none';
+
+  const allowed = FOODS.filter(f => {
+    for (const cond of checked) {
+      if ((FOOD_RULES[cond] || []).includes(f.name)) return false;
+    }
     return true;
   });
-  if(allowed.length===0){container.innerHTML='<div class="empty-msg">⚠️ لم نجد وجبات مناسبة. جرّب تقليل الاختيارات.</div>';return;}
-  document.getElementById('food-stitle').textContent=checked.length>0?`🥗 ${allowed.length} وجبة مناسبة لحالتك الصحية`:'🥗 جميع الوجبات المتاحة';
-  allowed.forEach(f=>{
-    const d=document.createElement('div');d.className='food-item';
-    d.innerHTML=`<span class="food-emoji">${f.emoji}</span><div class="food-name">${f.name}</div><div class="food-price">${f.price} جنيه</div>${checked.length>0?'<div class="food-safe">✅ مناسب لك</div>':''}`;
-    d.onclick=()=>toggleFood(d,f);container.appendChild(d);
+
+  if (allowed.length === 0) {
+    container.innerHTML = '<div class="empty-msg">⚠️ لم نجد وجبات مناسبة. جرّب تقليل الاختيارات.</div>';
+    return;
+  }
+
+  document.getElementById('food-stitle').textContent = checked.length > 0
+    ? `🥗 ${allowed.length} وجبة مناسبة لحالتك الصحية`
+    : '🥗 جميع الوجبات المتاحة';
+
+  allowed.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'food-item';
+    d.innerHTML = `<span class="food-emoji">${f.emoji}</span><div class="food-name">${f.name}</div><div class="food-price">${f.price} جنيه</div>${checked.length>0?'<div class="food-safe">✅ مناسب لك</div>':''}`;
+    d.onclick = () => toggleFood(d, f);
+    container.appendChild(d);
   });
 }
-function toggleFood(el,food){
-  if(selectedFoods[food.name]){delete selectedFoods[food.name];el.classList.remove('picked');}
-  else{selectedFoods[food.name]=food;el.classList.add('picked');}
+
+function toggleFood(el, food) {
+  if (selectedFoods[food.name]) { delete selectedFoods[food.name]; el.classList.remove('picked'); }
+  else { selectedFoods[food.name] = food; el.classList.add('picked'); }
   updateFoodOrder();
 }
-function updateFoodOrder(){
-  const form=document.getElementById('food-order-form');
-  const keys=Object.keys(selectedFoods);
-  if(keys.length===0){form.style.display='none';return;}
-  form.style.display='block';
+
+function updateFoodOrder() {
+  const form = document.getElementById('food-order-form');
+  const keys = Object.keys(selectedFoods);
+  if (keys.length === 0) { form.style.display = 'none'; return; }
+  form.style.display = 'block';
   form.scrollIntoView({behavior:'smooth',block:'nearest'});
-  let total=35,summary='<strong>الأكلات المختارة:</strong><br>';
-  keys.forEach(k=>{const f=selectedFoods[k];summary+=`${f.emoji} ${f.name} — ${f.price} جنيه<br>`;total+=f.price;});
-  document.getElementById('selected-foods-summary').innerHTML=summary;
-  document.getElementById('food-total').textContent=total+' جنيه';
-  const succ=document.getElementById('food-succ');if(succ)succ.classList.remove('show');
+  let total = 15, summary = '<strong>الأكلات المختارة:</strong><br>';
+  keys.forEach(k => { const f=selectedFoods[k]; summary+=`${f.emoji} ${f.name} — ${f.price} جنيه<br>`; total+=f.price; });
+  document.getElementById('selected-foods-summary').innerHTML = summary;
+  document.getElementById('food-total').textContent = total + ' جنيه';
+  const succ = document.getElementById('food-succ');
+  if (succ) succ.classList.remove('show');
 }
 
-// DARK/FONT/THEME
-function toggleDark(){
-  const app=document.getElementById('app');const isDark=app.getAttribute('data-dark')==='1';
-  app.setAttribute('data-dark',isDark?'0':'1');
-  document.getElementById('dbtn').textContent=isDark?'🌙':'☀️';
-  const t=document.getElementById('darkTgl');if(t)t.checked=!isDark;
-}
-function setFont(v){document.getElementById('app').style.fontSize=v+'px';document.getElementById('fval').textContent=v;}
-function toggleContrast(cb){
-  const app=document.getElementById('app');
-  if(cb.checked){app.style.setProperty('--txt','#000');app.style.setProperty('--bg','#fff');}
-  else{app.style.removeProperty('--txt');app.style.removeProperty('--bg');}
-}
-function setAccent(c,l,el){
-  const app=document.getElementById('app');
-  app.style.setProperty('--pr',c);app.style.setProperty('--pr-l',l);
-  document.querySelectorAll('.cswatch').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');
+// ─── DARK / FONT / THEME ─────────────────────────
+function toggleDark() {
+  const app = document.getElementById('app');
+  const isDark = app.getAttribute('data-dark') === '1';
+  app.setAttribute('data-dark', isDark ? '0' : '1');
+  document.getElementById('dbtn').textContent = isDark ? '🌙' : '☀️';
+  const t = document.getElementById('darkTgl'); if (t) t.checked = !isDark;
 }
 
-// TTS
-function toggleTTS(){
-  ttsOn=!ttsOn;document.getElementById('tbtn').textContent=ttsOn?'🔇':'🔊';
-  if(ttsOn){toast('تم تفعيل القراءة الصوتية 🔊');speak('تم تفعيل القراءة الصوتية');}
-  else if(window.speechSynthesis)window.speechSynthesis.cancel();
+function setFont(v) {
+  document.getElementById('app').style.fontSize = v + 'px';
+  document.getElementById('fval').textContent = v;
 }
-function speak(t){
-  if(!window.speechSynthesis)return;
+
+function toggleContrast(cb) {
+  const app = document.getElementById('app');
+  if (cb.checked) { app.style.setProperty('--txt','#000'); app.style.setProperty('--bg','#fff'); }
+  else { app.style.removeProperty('--txt'); app.style.removeProperty('--bg'); }
+}
+
+function setAccent(c, l, el) {
+  const app = document.getElementById('app');
+  app.style.setProperty('--pr', c); app.style.setProperty('--pr-l', l);
+  document.querySelectorAll('.cswatch').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ─── TTS ─────────────────────────────────────────
+function toggleTTS() {
+  ttsOn = !ttsOn;
+  document.getElementById('tbtn').textContent = ttsOn ? '🔇' : '🔊';
+  if (ttsOn) { toast('تم تفعيل القراءة الصوتية 🔊'); speak('تم تفعيل القراءة الصوتية'); }
+  else if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function speak(t) {
+  if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';u.rate=0.9;
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-EG'; u.rate = 0.9;
   window.speechSynthesis.speak(u);
 }
-function speakPage(id){
-  const m={
-    home:'الرئيسية — يمكنك الوصول السريع لكل الخدمات من هنا',
-    services:'صفحة الخدمات — اختر الخدمة التي تريدها',
-    food:'طلب أكل صحي — اختر حالتك الصحية ثم اختر الوجبات المناسبة لك',
-    accessibility:'إعدادات إمكانية الوصول',
-    voice:'المساعد الصوتي — اضغط على الدائرة وتكلم',
-    help:'مركز المساعدة',notifications:'الإشعارات',
-    profile:'حسابي',support:'الدعم الفني',
+
+function speakPage(id) {
+  const m = {
+    home:          'الرئيسية — يمكنك الوصول السريع لكل الخدمات من هنا',
+    services:      'صفحة الخدمات — اختر الخدمة التي تريدها',
+    food:          'طلب أكل صحي — اختر حالتك الصحية ثم اختر الوجبات المناسبة لك',
+    accessibility: 'إعدادات إمكانية الوصول — يمكنك تعديل حجم الخط والألوان والمظهر',
+    voice:         'المساعد الصوتي — اضغط على الدائرة وتكلم أو استخدم الأزرار',
+    help:          'مركز المساعدة — اضغط على أي سؤال لتظهر إجابته',
+    notifications: 'الإشعارات — هنا آخر تحديثات طلباتك ومواعيدك',
+    profile:       'حسابي — يمكنك تعديل بياناتك الشخصية ومشاهدة سجل الخدمات',
+    support:       'الدعم الفني — يمكنك الاتصال بنا أو إرسال رسالة',
   };
-  speak(m[id]||'');
+  speak(m[id] || '');
 }
 
-// VOICE
-function normalizeArabic(t){
-  return t.toLowerCase().trim()
-    .replace(/[أإآٱا]/g,'ا').replace(/[ةه]/g,'ه')
-    .replace(/[يىئ]/g,'ي').replace(/[ؤو]/g,'و')
-    .replace(/[\u064B-\u065F]/g,'').replace(/\s+/g,' ');
-}
-function setVoiceUI(state){
-  const circ=document.getElementById('vcirc');const status=document.getElementById('vstatus');
-  if(state==='idle'){circ.classList.remove('listen');circ.textContent='🎙️';status.textContent='اضغط للبدء في التحدث';status.style.color='';}
-  else if(state==='listening'){circ.classList.add('listen');circ.textContent='⏹️';status.textContent='🎙️ بيستمع... تكلم دلوقتي';status.style.color='';}
-}
-function startRecognition(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){document.getElementById('vstatus').textContent='❌ متصفحك مش بيدعم الصوت — استخدم Chrome';return;}
-  recognition=new SR();
-  recognition.lang='ar-EG';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=3;
-  recognition.onstart=()=>setVoiceUI('listening');
-  recognition.onresult=function(event){
-    let interim='',finalText='';
-    for(let i=event.resultIndex;i<event.results.length;i++){
-      const transcript=event.results[i][0].transcript;
-      if(event.results[i].isFinal)finalText+=transcript+' ';else interim+=transcript;
-    }
-    if(interim)document.getElementById('vstatus').textContent='✏️ '+interim;
-    if(finalText.trim()){
-      document.getElementById('vstatus').textContent='✅ سمعت: "'+finalText.trim()+'"';
-      retryCount=0;handleVoiceCommand(finalText.trim());
-    }
+// ─── VOICE ───────────────────────────────────────
+function toggleVoice() {
+  if (isListening) {
+    isListening = false;
+    try { if (recognition) recognition.abort(); } catch(e) {}
+    recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    document.getElementById('vstatus').textContent = 'اضغط للبدء في التحدث';
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { document.getElementById('vstatus').textContent = '❌ استخدم Chrome'; return; }
+  isListening = true;
+  recognition = new SR();
+  recognition.lang = 'ar-EG';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 5;
+  document.getElementById('vcirc').classList.add('listen');
+  document.getElementById('vcirc').textContent = '⏹️';
+  document.getElementById('vstatus').textContent = '🎙️ بيستمع... تكلم دلوقتي';
+  recognition.onresult = function(event) {
+    let allText = '';
+    for (let i=0;i<event.results.length;i++) for (let j=0;j<event.results[i].length;j++) allText+=' '+event.results[i][j].transcript;
+    allText = allText.trim();
+    document.getElementById('vstatus').textContent = '✅ سمعت: "' + allText + '"';
+    handleVoiceCommand(allText);
   };
-  recognition.onerror=function(event){
-    if(event.error==='no-speech'){
-      if(retryCount<3){retryCount++;document.getElementById('vstatus').textContent='⏳ في انتظار الصوت... ('+retryCount+'/3)';return;}
-      else document.getElementById('vstatus').textContent='⚠️ اضغط تاني وتكلم قرب من الميكروفون';
-    }else{
-      const errors={'not-allowed':'❌ مش مسموح — اسمح من إعدادات المتصفح','audio-capture':'❌ مشكلة في الميكروفون','network':'⚠️ مشكلة في الشبكة','aborted':''};
-      const msg=errors[event.error];if(msg)document.getElementById('vstatus').textContent=msg;
-    }
-    stopListening(event.error==='aborted');
+  recognition.onerror = function(event) {
+    isListening = false; recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    const errors = {'not-allowed':'❌ مش مسموح بالميكروفون','no-speech':'⚠️ معرفتش أسمع، حاول تاني','audio-capture':'❌ مشكلة في الميكروفون','network':'⚠️ مشكلة في الشبكة - استخدم الأزرار'};
+    document.getElementById('vstatus').textContent = errors[event.error] || '❌ ' + event.error;
   };
-  recognition.onend=function(){
-    if(isListening){setTimeout(()=>{if(isListening&&recognition)try{recognition.start();}catch(e){}},300);}
-    else setVoiceUI('idle');
+  recognition.onend = function() {
+    isListening = false; recognition = null;
+    document.getElementById('vcirc').classList.remove('listen');
+    document.getElementById('vcirc').textContent = '🎙️';
+    const cur = document.getElementById('vstatus').textContent;
+    if (cur === '🎙️ بيستمع... تكلم دلوقتي') document.getElementById('vstatus').textContent = 'اضغط للبدء في التحدث';
   };
-  try{recognition.start();}catch(e){setVoiceUI('idle');document.getElementById('vstatus').textContent='❌ '+e.message;}
-}
-function stopListening(silent=false){
-  isListening=false;retryCount=0;
-  try{if(recognition)recognition.abort();}catch(e){}
-  recognition=null;if(!silent)setVoiceUI('idle');
-}
-function toggleVoice(){if(isListening)stopListening();else{isListening=true;retryCount=0;startRecognition();}}
-function handleVoiceCommand(text){
-  const t=normalizeArabic(text);
-  setTimeout(()=>{
-    if(t.includes('دكتور')||t.includes('طبيب')||t.includes('موعد')||t.includes('حجز'))openSvc('doctor');
-    else if(t.includes('فاتوره')||t.includes('فاتورة')||t.includes('كهربا')||t.includes('ميه')||t.includes('غاز')||t.includes('دفع'))openSvc('bills');
-    else if(t.includes('دوا')||t.includes('حبوب')||t.includes('علاج')||t.includes('صيدليه'))openSvc('medicine');
-    else if(t.includes('تاكسي')||t.includes('سياره')||t.includes('عربيه')||t.includes('توصيله')||t.includes('ريده'))openSvc('taxi');
-    else if(t.includes('اكل')||t.includes('طعام')||t.includes('وجبه')||t.includes('جوعان'))go('food',document.querySelectorAll('.nb')[2]);
-    else if(t.includes('رئيسيه')||t.includes('هوم')||t.includes('بيت'))go('home',document.querySelector('.nb'));
-    else if(t.includes('اعداد')||t.includes('وصول')||t.includes('ليلي')||t.includes('خط'))go('accessibility',document.querySelectorAll('.nb')[3]);
-    else if(t.includes('مساعده')||t.includes('مشكله')||t.includes('اسئله'))go('help',document.querySelectorAll('.nb')[5]);
-    else if(t.includes('اشعار')||t.includes('تنبيه')||t.includes('اخبار'))go('notifications',document.querySelectorAll('.nb')[6]);
-    else if(t.includes('حساب')||t.includes('بروفايل')||t.includes('بياناتي'))go('profile',document.querySelectorAll('.nb')[7]);
-    else if(t.includes('دعم')||t.includes('تواصل')||t.includes('شكوى'))go('support',document.querySelectorAll('.nb')[8]);
-    else{
-      document.getElementById('vstatus').textContent='❓ معرفتش: "'+text+'"';
-      setTimeout(()=>{if(!isListening)return;document.getElementById('vstatus').textContent='💡 جرب: "حجز دكتور" أو "فاتورة"';},2500);
-    }
-  },100);
+  try { recognition.start(); } catch(e) { isListening=false; recognition=null; document.getElementById('vcirc').classList.remove('listen'); document.getElementById('vcirc').textContent='🎙️'; document.getElementById('vstatus').textContent='❌ '+e.message; }
 }
 
-// FAQ
-function toggleFaq(el){
-  const a=el.querySelector('.faq-a'),open=el.classList.contains('op');
-  document.querySelectorAll('.faq').forEach(f=>{f.classList.remove('op');f.querySelector('.faq-a').classList.remove('op');});
-  if(!open){el.classList.add('op');a.classList.add('op');}
+function handleVoiceCommand(text) {
+  const t = text.toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه').replace(/[يى]/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  setTimeout(() => {
+    if (t.includes('دكتور')||t.includes('طبيب')||t.includes('موعد')||t.includes('عياده')||t.includes('حجز')) { openSvc('doctor'); }
+    else if (t.includes('فاتوره')||t.includes('فاتورة')||t.includes('كهربا')||t.includes('ميه')||t.includes('غاز')||t.includes('دفع')) { openSvc('bills'); }
+    else if (t.includes('دوا')||t.includes('دواء')||t.includes('حبوب')||t.includes('علاج')||t.includes('صيدليه')) { openSvc('medicine'); }
+    else if (t.includes('تاكسي')||t.includes('سياره')||t.includes('سيارة')||t.includes('عربيه')||t.includes('توصيله')) { openSvc('taxi'); }
+    else if (t.includes('اكل')||t.includes('أكل')||t.includes('طعام')||t.includes('وجبه')||t.includes('جوعان')) { go('food', document.querySelectorAll('.nb')[2]); }
+    else if (t.includes('رئيسيه')||t.includes('رئيسية')||t.includes('هوم')||t.includes('البيت')) { go('home', document.querySelector('.nb')); }
+    else if (t.includes('اعداد')||t.includes('وصول')||t.includes('ليلي')||t.includes('تكبير')) { go('accessibility', document.querySelectorAll('.nb')[3]); }
+    else if (t.includes('مساعده')||t.includes('مساعدة')||t.includes('مشكله')) { go('help', document.querySelectorAll('.nb')[5]); }
+    else if (t.includes('اشعار')||t.includes('إشعار')||t.includes('تنبيه')) { go('notifications', document.querySelectorAll('.nb')[6]); }
+    else if (t.includes('حساب')||t.includes('بروفايل')||t.includes('بياناتي')) { go('profile', document.querySelectorAll('.nb')[7]); }
+    else if (t.includes('دعم')||t.includes('تواصل')||t.includes('شكوى')) { go('support', document.querySelectorAll('.nb')[8]); }
+    else {
+      document.getElementById('vstatus').textContent = '❓ معرفتش: "' + text + '"';
+      setTimeout(() => { document.getElementById('vstatus').textContent = 'جرب: "حجز دكتور" أو "فاتورة"'; }, 2000);
+    }
+  }, 100);
 }
 
-// TOAST
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.style.display='block';
-  clearTimeout(tT);tT=setTimeout(()=>t.style.display='none',2500);
+// ─── FAQ ─────────────────────────────────────────
+function toggleFaq(el) {
+  const a = el.querySelector('.faq-a'), open = el.classList.contains('op');
+  document.querySelectorAll('.faq').forEach(f => { f.classList.remove('op'); f.querySelector('.faq-a').classList.remove('op'); });
+  if (!open) { el.classList.add('op'); a.classList.add('op'); }
 }
 
+// ─── TOAST ───────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(tT); tT = setTimeout(() => t.style.display = 'none', 2500);
+}
+
+// ─── INIT ────────────────────────────────────────
 filterFood();
 </script>
 </body>
